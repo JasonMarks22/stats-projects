@@ -2,6 +2,8 @@
 
 A regression analysis of about 3,300 AllTrails routes across 44 U.S. National Parks. It separates what actually drives a trail's average rating from differences between parks.
 
+![Views add the most to out-and-back trails](views-by-route.png)
+
 ## Approach
 - Cleaned the data: dropped unrated and zero-length trails, kept parks with 10+ trails, and converted to miles and feet.
 - Log-transformed length and elevation gain, which are heavily right-skewed.
