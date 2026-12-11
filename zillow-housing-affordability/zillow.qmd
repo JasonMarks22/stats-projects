@@ -1,0 +1,156 @@
+---
+title: "Zillow"
+subtitle: "Jason Marks"
+format:
+    html:
+        embed-resources: true
+editor: source
+---
+
+## Introduction
+
+This report uses Zillow data on estimated monthly housing costs to answer two questions: can an entry-level data analyst earning \$75,000 per year afford housing in Charlotte, NC, and how do Charlotte's housing costs compare to Provo, UT? The analysis covers the most recent five years of monthly data for both metro areas.
+
+## Data Setup
+
+The raw data has one row per metro area and one column per month. The code below reshapes it so each row is one metro area in one month, keeps only Charlotte and Provo, converts the month labels to dates, and keeps the last five years.
+
+```{r}
+#| message: false
+library(tidyverse)
+library(moments)
+zillow_wide <- vroom::vroom("zillow_wide.csv")
+zillow <- zillow_wide %>%
+    pivot_longer(
+        cols = -c(RegionID, SizeRank, RegionName, RegionType, StateName),
+        names_to = "date",
+        values_to = "MonthlyPayment"
+    )%>%
+    filter(RegionName %in% c("Provo, UT", "Charlotte, NC")) %>%  
+    mutate(date = as.Date(date)) %>%
+    filter(date >= today() - years(5))
+glimpse(zillow)
+```
+
+The cleaned dataset contains 59 months of data for each city (October 2021 to August 2026), for 118 rows total.
+
+## 1. Exploratory Data Analysis
+
+### a. Distribution Plots
+
+```{r}
+ggplot(zillow, aes(x = RegionName, y = MonthlyPayment, fill = RegionName)) +
+  geom_boxplot() +
+  labs(title = "Monthly Housing Payments: Charlotte vs. Provo",
+       x = "Metro Area", y = "Monthly Payment ($)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+```{r}
+ggplot(zillow, aes(x = date, y = MonthlyPayment, color = RegionName)) +
+  geom_line(linewidth = 1) +
+  labs(title = "Monthly Housing Payments Over the Last 5 Years",
+       x = "Date", y = "Monthly Payment ($)", color = "Metro Area") +
+  theme_bw()
+```
+
+### b. Summary Statistics
+
+```{r}
+zillow %>%
+  group_by(RegionName) %>%
+  summarise(mean   = mean(MonthlyPayment),
+            median = median(MonthlyPayment),
+            sd     = sd(MonthlyPayment),
+            min    = min(MonthlyPayment),
+            max    = max(MonthlyPayment),
+            n      = n(),
+            skewness = skewness(MonthlyPayment))
+```
+### Commentary
+
+**Which is more expensive:** Provo. Its mean payment is about \$4,022 (median \$4,139) vs. \$3,004 (median \$3,119) in Charlotte, roughly \$1,000 more per month.
+
+**Skewness:** Both are left-skewed: long tails toward lower payments, and the mean is below the median in both cities. The skewness is also below -1 on both areas meaning it is highly skewed.
+
+**Outliers:** Both have low outliers only, from the first 6–7 months (Oct 2021 to early 2022), before interest rates rose. They aren't data errors.
+
+**Other patterns:** Payments in both cities rose through 2022, peaked around October 2023, and have stayed flat since. The cities move almost in parallel, which points to a non independent cause or something affecting both areas. The 59 values per city are consecutive months, so they aren't fully independent.
+
+## 2. Can a New Data Analyst Afford Charlotte?
+
+An entry-level analyst earns about \$75,000/year, or \$6,250/month. 30% of that gives a recommended housing budget of **\$1,875/month**.
+
+```{r}
+budget <- 75000 / 12 * 0.30
+budget
+
+charlotte <- zillow %>% filter(RegionName == "Charlotte, NC")
+```
+
+### a. Hypotheses
+
+$H_0: \mu = 1875$
+
+$H_a: \mu < 1875$
+
+where $\mu$ is the true mean monthly housing payment in Charlotte.
+
+### b. Checking Assumptions
+
+Charlotte's payments are strongly left-skewed (skewness = −1.86), so the data is not normal. However, with n = 59 months (above 30), the Central Limit Theorem says the sample mean is approximately normal, so a one-sample t-test is reasonable.
+
+### c. One-Sample t-Test
+
+```{r}
+t.test(charlotte$MonthlyPayment, mu = budget, alternative = "less")
+```
+
+With t = 25.44 and p ≈ 1 (α = 0.05), we fail to reject $H_0$. There is no evidence that Charlotte's mean monthly payment is below the \$1,875 budget. The sample mean (\$3,004) is actually far above it.
+
+### d. 95% Confidence Interval
+
+```{r}
+t.test(charlotte$MonthlyPayment, mu = budget)
+```
+
+We are 95% confident the true mean monthly housing payment in Charlotte is between \$2,915 and \$3,093. The entire interval is above \$1,875.
+
+### Commentary
+
+Charlotte does not appear affordable for a new data analyst. The average payment is about \$1,130 per month over budget, roughly 48% of gross monthly income instead of 30%. That difference is practically meaningful, not just statistically: to stay at 30%, a buyer would need about \$120,000/year, which is the experienced-analyst range. Limitations: the 59 months are consecutive and not independent, the early low-payment months pull the mean down (so current payments are even higher than the mean suggests), and the analysis ignores roommates, renting, and down payment size.
+
+## 3. Comparing Charlotte to Provo
+
+### a. Hypotheses
+
+$H_0: \mu_{Charlotte} - \mu_{Provo} = 0$
+
+$H_a: \mu_{Charlotte} - \mu_{Provo} \neq 0$
+
+where $\mu$ is the true mean monthly housing payment in each metro area.
+
+### b. Checking Assumptions
+
+Both cities are strongly left-skewed (skewness of −1.86 for Charlotte and −2.22 for Provo). However, each has n = 59 months (above 30), so by the Central Limit Theorem both sample means are approximately normal, and a two-sample t-test is reasonable.
+
+### c. Two-Sample t-Test
+
+```{r}
+t.test(MonthlyPayment ~ RegionName, data = zillow)
+```
+
+With t = −15.69 and p < 0.001 (α = 0.05), we reject $H_0$. There is strong evidence that the mean monthly housing payment differs between Charlotte and Provo.
+
+### d. 95% Confidence Interval
+
+The confidence interval from the output above is (−\$1,146, −\$889). We are 95% confident that the true mean monthly payment in Charlotte is between \$889 and \$1,146 lower than in Provo. Because 0 is not in the interval, this agrees with the t-test.
+
+### Commentary
+
+The two metro areas are clearly different: Provo's average payment is about \$1,018 more per month, roughly 34% higher than Charlotte's. That difference is practically important, adding up to over \$12,000 per year. It suggests housing in Provo is considerably more expensive, though salaries and other living costs may also differ between the two areas. Limitations from Question 2 still apply: monthly values aren't independent, and the 5-year average understates current payments.
+
+## 4. Final Reflection
+
+This analysis showed that housing is a much bigger obstacle for new graduates than I expected. In Charlotte, the average monthly payment of about \$3,004 is roughly \$1,130 over the 30% budget for a \$75,000 salary, and in Provo it's about \$1,018 higher still. I was surprised that even Charlotte, which is generally seen as an affordable city, takes nearly half of an entry-level analyst's gross income, and that payments in both cities jumped so sharply between 2021 and 2023. I also learned that statistical significance and practical importance are different questions: the tests confirmed the differences, but the dollar amounts showed what they actually mean for someone's budget. Going forward, these results make me more likely to weigh housing costs alongside salary when comparing job offers, consider renting or living with roommates early in my career, and focus on building experience toward the \$110,000+ range before buying a home.

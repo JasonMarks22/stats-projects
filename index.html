@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics Projects – Jason Marks</title>
+<style>
+  :root { --ink:#1c2430; --muted:#5b6675; --line:#e3e7ec; --accent:#1d6b52; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#fafbfc; }
+  main { max-width:860px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:2rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 32px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+  .card h2 { font-size:1.15rem; margin:0 0 6px; }
+  .card p { margin:0 0 10px; color:#333c48; }
+  .tags { color:var(--muted); font-size:.85rem; margin-bottom:12px; }
+  a.btn { display:inline-block; margin-right:10px; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:.9rem; border:1px solid var(--accent); color:var(--accent); }
+  a.btn.primary { background:var(--accent); color:#fff; }
+  a.btn:focus-visible { outline:3px solid #9cc9b8; outline-offset:2px; }
+  footer { margin-top:32px; color:var(--muted); font-size:.9rem; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Statistics Projects</h1>
+  <p class="sub">Applied statistics in R from my Statistics minor at BYU. Jason Marks</p>
+
+  <div class="card">
+    <h2>What Makes a Trail Worth Five Stars?</h2>
+    <p>Multiple regression (ANCOVA) on about 3,300 National Park trails. Waterfalls add about 0.10 stars everywhere, views only pay off on out-and-back trails, and Canyonlands ranks #1 once parks are compared fairly.</p>
+    <div class="tags">R · emmeans · interaction terms · Tukey comparisons · adjusted rankings</div>
+    <a class="btn primary" href="https://github.com/JasonMarks22/stats-projects/tree/main/alltrails-trail-ratings">Read the analysis</a>
+  </div>
+
+  <div class="card">
+    <h2>Cooling the Cloud</h2>
+    <p>Executive pitch from a randomized data-center cooling experiment. Liquid cooling saves about $7.0M per hall per year. A 1,000-run power simulation sets the follow-up study at 90 test windows.</p>
+    <div class="tags">R · multiple regression · causal inference · simulation power analysis</div>
+    <a class="btn primary" href="cooling-the-cloud/Cooling_the_Cloud_slides.pdf">View slides</a>
+    <a class="btn" href="https://github.com/JasonMarks22/stats-projects/tree/main/cooling-the-cloud">Code</a>
+  </div>
+
+  <div class="card">
+    <h2>Tallest Buildings: Web Scraping and Regression</h2>
+    <p>Scraped Wikipedia with rvest, modeled height against floors, fixed unequal variance with a log transform, and measured how much the Burj Khalifa pulls the regression line.</p>
+    <div class="tags">R · rvest · simple linear regression · diagnostics · influence</div>
+    <a class="btn primary" href="tallest-buildings-regression/">View report</a>
+    <a class="btn" href="https://github.com/JasonMarks22/stats-projects/tree/main/tallest-buildings-regression">Code</a>
+  </div>
+
+  <div class="card">
+    <h2>Does the ROC Make a Difference?</h2>
+    <p>BYU home-field advantage across 544 games and 6 teams. BYU wins 76% at home vs. 47% away, with significant home advantages for 5 of 6 teams.</p>
+    <div class="tags">R · chi-square tests · proportion confidence intervals</div>
+    <a class="btn primary" href="byu-home-field-advantage/">View report</a>
+    <a class="btn" href="https://github.com/JasonMarks22/stats-projects/tree/main/byu-home-field-advantage">Code</a>
+  </div>
+
+  <div class="card">
+    <h2>Can a New Data Analyst Afford Charlotte?</h2>
+    <p>Five years of Zillow payment data. Charlotte runs about $1,130/month over a 30% budget on a $75K salary, and Provo costs about $1,018/month more than Charlotte.</p>
+    <div class="tags">R · data reshaping · t-tests · confidence intervals</div>
+    <a class="btn primary" href="zillow-housing-affordability/">View report</a>
+    <a class="btn" href="https://github.com/JasonMarks22/stats-projects/tree/main/zillow-housing-affordability">Code</a>
+  </div>
+
+  <div class="card">
+    <h2>Balancing the Books</h2>
+    <p>My first R script: a weekly student budget with a raise scenario and compound interest.</p>
+    <div class="tags">R fundamentals</div>
+    <a class="btn" href="https://github.com/JasonMarks22/stats-projects/blob/main/balancing-the-books/budget.R">Code</a>
+  </div>
+
+  <footer><a href="https://jasonmarks22.github.io">← Back to jasonmarks22.github.io</a></footer>
+</main>
+</body>
+</html>

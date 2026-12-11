@@ -1,0 +1,264 @@
+---
+title: "Cooling the Cloud"
+subtitle: "Direct-to-Chip Liquid Cooling: Pilot Results & Validation Study Request"
+author: "Jason Marks, Data Systems Analyst"
+format:
+  revealjs:
+    theme: default
+    slide-number: true
+    print: pdf-separate-fragments
+    chalkboard: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(broom)
+
+data_cen <- vroom::vroom("pue_thermal_experiment.csv")
+
+# ---- Baseline model ----
+mod <- lm(pue_overhead ~ dev_ambient_temp + data_volume_tb + flow_rate + liquid_active,
+          data = data_cen)
+coefs <- broom::tidy(mod, conf.int = TRUE)
+
+get_b <- function(t, col = "estimate") coefs %>% filter(term == t) %>% pull(!!sym(col))
+
+beta_int    <- get_b("(Intercept)")
+beta_temp   <- get_b("dev_ambient_temp")
+beta_vol    <- get_b("data_volume_tb")
+beta_flow   <- get_b("flow_rate")
+beta_liq_hat <- get_b("liquid_active")
+p_liq       <- get_b("liquid_active", "p.value")
+liq_lo      <- get_b("liquid_active", "conf.low")
+liq_hi      <- get_b("liquid_active", "conf.high")
+sigma_hat   <- sigma(mod)
+r2          <- summary(mod)$r.squared
+
+# ---- Dollar conversions ($876,000 per 0.01 reduction in PUE overhead, per hall) ----
+per_point   <- 876000
+n_halls     <- n_distinct(data_cen$server_hall)
+save_hall   <- abs(beta_liq_hat) / 0.01 * per_point
+save_lo     <- abs(liq_hi) / 0.01 * per_point
+save_hi     <- abs(liq_lo) / 0.01 * per_point
+save_region <- save_hall * n_halls
+flow_cost   <- beta_flow / 0.01 * per_point
+int_cost    <- beta_int / 0.01 * per_point
+
+# formatting helpers
+dol  <- function(x, d = 1) paste0("$", format(round(x / 1e6, d), nsmall = d), "M")
+dolk <- function(x) paste0("$", format(round(x / 1e3), big.mark = ","), "K")
+```
+
+```{r}
+#| label: power-sim
+set.seed(230)
+
+# ---- Simulation inputs ----
+beta_liquid <- -0.02   # board's target effect size
+temp_vol <- data_cen %>%
+  summarize(mean_temp = mean(dev_ambient_temp), sd_temp = sd(dev_ambient_temp),
+            mean_vol  = mean(data_volume_tb),   sd_vol  = sd(data_volume_tb))
+
+samp_size <- c(30, 45, 60, 75, 90)
+n_iter    <- 1000
+power     <- tibble(N = samp_size, power = NA_real_)
+
+# ---- Outer loop: sample sizes ----
+for (j in seq_along(samp_size)) {
+  N <- samp_size[j]
+  reject <- tibble(iteration = 1:n_iter, reject = NA)
+
+  # ---- Inner loop: 1,000 simulated validation studies ----
+  for (i in 1:n_iter) {
+    liquid_active    <- sample(c(0, 1), N, replace = TRUE)
+    flow_rate        <- sample(c(10, 20, 30, 40), N, replace = TRUE)
+    dev_ambient_temp <- rnorm(N, mean = temp_vol$mean_temp, sd = temp_vol$sd_temp)
+    data_volume_tb   <- rnorm(N, mean = temp_vol$mean_vol,  sd = temp_vol$sd_vol)
+    errors           <- rnorm(N, 0, sigma_hat)
+
+    pue_overhead <- beta_int + liquid_active * beta_liquid +
+      flow_rate * beta_flow + dev_ambient_temp * beta_temp +
+      data_volume_tb * beta_vol + errors
+
+    mod_sim <- lm(pue_overhead ~ liquid_active + flow_rate + dev_ambient_temp + data_volume_tb)
+
+    p_val <- broom::tidy(mod_sim) %>% filter(term == "liquid_active") %>% pull(p.value)
+    reject[i, 2] <- p_val < 0.05
+  }
+
+  power[j, 2] <- reject %>% summarize(power = mean(reject)) %>% pull(power)
+}
+
+N_rec   <- power %>% filter(power >= 0.95) %>% slice_min(N) %>% pull(N)
+pow_rec <- power %>% filter(N == N_rec) %>% pull(power)
+```
+
+## Executive Summary {.smaller}
+
+- **Bottom line:** Direct-to-Chip liquid cooling causes lower PUE overhead. Cooling type was randomly assigned, so this is a causal effect. We can assume causality because the experiment was not an observation we experimented. 
+- **Financial pitch:** Each server hall spends $87.6M a year powering its IT equipment. Liquid cooling saves **`r dol(save_hall, 2)` per hall per year**, roughly `r round(save_hall/87.6e6*100)`% of that bill. Across our `r n_halls` halls, that is **`r dol(save_region)` every year**, recurring savings that can fund additional AI capacity without raising our energy budget.
+- **Call to action:** We request approval for a validation study of **`r N_rec` test windows**. Our simulation shows this is the smallest of the tested sample sizes that gives a 95% chance of detecting a 0.02 reduction in PUE overhead (about $1.75M per hall per year).
+
+## Model Results {.smaller}
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+```{r}
+#| label: coef-table
+coefs %>%
+  mutate(
+    Factor = recode(term,
+      "(Intercept)"      = "Air cooling baseline",
+      "dev_ambient_temp" = "+1 degree C outside",
+      "data_volume_tb"   = "+1 TB data",
+      "flow_rate"        = "+1 L/min flow",
+      "liquid_active"    = "Liquid cooling"),
+    `Cooling waste` = ifelse(term == "(Intercept)",
+      paste0(round(estimate * 100, 1), "%"),
+      paste0(ifelse(estimate > 0, "+", "-"), signif(abs(estimate) * 100, 3), " pts")),
+    `Cost per hall / yr` = case_when(
+      term == "(Intercept)" ~ "n/a",
+      abs(estimate / 0.01 * 876000) >= 1e6 ~
+        paste0(ifelse(estimate > 0, "+", "-"), "$", round(abs(estimate / 0.01 * 876000) / 1e6, 2), "M"),
+      TRUE ~ paste0(ifelse(estimate > 0, "+", "-"), "$",
+                    round(abs(estimate / 0.01 * 876000) / 1e3, 1), "K")),
+    `Real effect?` = case_when(term == "(Intercept)" ~ "n/a",
+                               p.value < 0.05 ~ "Yes", TRUE ~ "No")
+  ) %>%
+  select(Factor, `Cooling waste`, `Cost per hall / yr`, `Real effect?`) %>%
+  knitr::kable(align = "lccc")
+```
+:::
+
+
+
+::: {.column width="40%"}
+
+```{r}
+#| label: effect-plot
+#| fig-width: 5
+#| fig-height: 3.6
+ggplot(data_cen, aes(x = factor(liquid_active, labels = c("Air (CRAH)", "Liquid (DTC)")),
+                     y = pue_overhead)) +
+  geom_boxplot(fill = c("grey75", "steelblue"), width = 0.5) +
+  labs(title = "PUE Overhead by Cooling Type",
+       x = NULL, y = "PUE Overhead (PUE - 1)") +
+  theme_minimal(base_size = 14)
+```
+
+:::
+
+:::
+*Cooling waste* = energy spent on cooling instead of servers. *Real effect?* = Yes means the result is statistically significant. These factors explain **`r round(r2 * 100)`%** of the changes in cooling waste.
+
+
+## What the Numbers Mean {.smaller}
+
+- **Starting point (`r round(beta_int*100)`%):** With traditional air cooling and average outdoor temperature, about `r round(beta_int*100)`% extra energy goes to cooling. This assumes zero coolant flow and zero data, which we never actually tested, so treat it as a reference point, not a real scenario.
+- **Coolant flow:** Each extra liter per minute of coolant flow adds `r signif(beta_flow*100, 2)` points of cooling waste, costing about **`r dolk(flow_cost)` more per hall per year**. Faster flow costs money.
+- **Liquid cooling:** Switching to liquid cooling, with nothing else changed, saves **`r dol(save_hall, 2)` per hall per year**. We are 95% confident the true savings are between `r dol(save_lo, 2)` and `r dol(save_hi, 2)`.
+- **Other factors:** Each 1 °C hotter than average adds `r signif(beta_temp*100, 2)` points of cooling waste. The amount of data processed had no real effect on cooling waste.
+
+## Assumption Audit: Residuals {.smaller}
+
+*Residual* = the gap between the actual result and the model's prediction.
+
+```{r}
+#| label: diagnostics
+#| layout-ncol: 3
+#| fig-width: 4.5
+#| fig-height: 3
+aug <- broom::augment(mod)
+
+p1 <- ggplot(aug, aes(.fitted, .resid)) +
+  geom_point(alpha = 0.6, color = "steelblue") +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  labs(title = "Residuals vs Fitted", x = "Fitted PUE Overhead", y = "Residual") +
+  theme_minimal(base_size = 13)
+
+p2 <- ggplot(aug, aes(sample = .std.resid)) +
+  stat_qq(alpha = 0.6, color = "steelblue") + stat_qq_line() +
+  labs(title = "Normal Q-Q Plot", x = "Theoretical Quantiles", y = "Standardized Residual") +
+  theme_minimal(base_size = 13)
+
+p3 <- ggplot(aug, aes(.resid)) +
+  geom_histogram(bins = 20, fill = "steelblue", color = "white") +
+  labs(title = "Residual Distribution", x = "Residual", y = "Count") +
+  theme_minimal(base_size = 13)
+
+p1
+p2
+p3
+```
+
+- **Linearity (Assumption = met):** No curve in the residuals. Each factor has a consistent effect. If was not met, dollar estimates would be off.
+- **Constant variance (Assumption = met):** No funnel shape. The model is equally reliable at low and high waste. If not met, confidence ranges could mislead.
+- **Normality (Assumption = met):** Bell-shaped, Q-Q points on the line. Needed to trust which effects are real.
+
+## Technical Defense: Independence {.smaller}
+
+*Independence* = each test result is not influenced by the test before it.
+
+- **4-hour cool-down and reset:** Heat and server load can linger from one test into the next. Resetting servers to normal and letting temperatures settle for 4 hours gives each test a fresh start, so results don't affect each other.
+- **Random assignment:** Cooling type and flow rate were chosen at random for each test, so no setting was favored by leftover conditions.
+- **Remaining risks:**
+  - **Same server hall:** Tests in the same hall share equipment, so their results may be similar for reasons the model doesn't capture.
+  - **Same day:** Tests on the same day share similar weather, which a 4-hour reset can't change.
+- **Verdict:** The tests are independent enough to trust the results. The next study should randomly assign cooling within each hall to reduce these risks.
+
+## Validation Study: Power Curve {.smaller}
+
+::: {.columns}
+
+::: {.column width="38%"}
+
+- **Goal:** If liquid cooling saves at least 0.02 in PUE overhead (about $1.75M per hall per year), the study should catch it **95% of the time**.
+- **How we tested it:** We ran 1,000 computer-simulated studies at each size, using our pilot results and their natural variation, then counted how often each size caught the savings.
+- **Result:** **`r N_rec` test windows** is the smallest size that clears the 95% target (`r round(pow_rec*100)`%). 75 windows just misses it (`r round(power$power[power$N == 75]*100, 1)`%).
+
+:::
+
+::: {.column width="62%"}
+
+```{r}
+#| label: power-curve
+#| fig-width: 6.5
+#| fig-height: 4.5
+ggplot(power, aes(N, power)) +
+  geom_hline(yintercept = 0.95, linetype = "dashed", color = "firebrick") +
+  annotate("text", x = 32, y = 0.965, label = "95% power target",
+           color = "firebrick", hjust = 0, size = 4) +
+  geom_line(color = "steelblue", linewidth = 1) +
+  geom_point(size = 3, color = "steelblue") +
+  geom_point(data = filter(power, N == N_rec), size = 5, shape = 21,
+             fill = NA, color = "firebrick", stroke = 1.5) +
+  scale_x_continuous(breaks = samp_size) +
+  scale_y_continuous(labels = scales::percent, limits = c(0.5, 1)) +
+  labs(title = "Statistical Power vs. Number of Test Windows",
+       x = "Sample Size (Test Windows)", y = "Power") +
+  theme_minimal(base_size = 14)
+```
+
+:::
+
+:::
+
+## Our Request {.smaller}
+
+> **"We need permission and a budget to run a validation experiment for exactly `r N_rec` test windows. This gives us a 95% chance of detecting a significant effect when liquid cooling reduces PUE by 0.02, while minimizing the risk of server failure."**
+
+```{r}
+#| label: power-table
+power %>%
+  mutate(`Power` = scales::percent(power, accuracy = 0.1),
+         `Meets 95%?` = ifelse(power >= 0.95, "Yes", "No")) %>%
+  select(`Test Windows (N)` = N, Power, `Meets 95%?`) %>%
+  knitr::kable(align = "c")
+```

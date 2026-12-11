@@ -1,0 +1,339 @@
+---
+title: "What Makes a Trail Worth Five Stars?"
+subtitle: "Trail appeal across U.S. National Parks"
+author: "Jason Marks"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)  # dplyr, ggplot2, forcats, stringr, tidyr, purrr
+library(jsonlite)   # read the JSON file
+library(broom)      # tidy model output
+library(emmeans)    # adjusted (marginal) means
+library(car)        # Type II ANOVA
+library(patchwork)  # combine diagnostic plots
+
+theme_set(theme_minimal(base_size = 13))
+```
+
+## What Makes a Trail Worth Five Stars?
+
+Every trail on AllTrails has a number next to it, and that number does a lot of work. It's what most of us check before we pick a hike. But a 4.7 doesn't tell you *why* people loved the trail. Was it the view at the top? A waterfall halfway up? Or was it just a nice loop that didn't make anyone walk back the way they came?
+
+I took about 3,300 trails from across the U.S. National Park system and built a regression model to pull those reasons apart. Here's the short version:
+
+- **Waterfalls are the most dependable upgrade.**
+- **Views matter, but only on some routes.**
+- **Loops beat out and backs.**
+- **Hikers like to climb.**
+- **Wildlife barely moves the needle.**
+
+And the park with the best trail experience once you level the playing field? It's not Yosemite or Zion. It's **Canyonlands National Park**, which only ranks 6th on raw averages but comes out on top once you compare trails apples to apples.
+
+## The Data: 3,000+ National Park Trails
+
+Each record is one trail: its park, length, elevation gain, a difficulty rating, route layout, whether it has a waterfall, wildlife, or views, and its average user rating out of 5.
+
+```{r}
+#| label: load
+trails_raw <- read_json("all_trails.json", simplifyVector = TRUE) |>
+  as_tibble()
+
+glimpse(trails_raw)
+```
+
+### Cleaning and Converting to Miles and Feet
+
+A few things needed fixing before modeling:
+
+1. **Unrated trails.** 116 trails have zero reviews and an `average_rating` of 0. That's not a terrible rating, it's no rating, so I dropped them.
+2. **Zero-length trails.** Two trails list a length of 0 meters, which is a data entry error.
+3. **Tiny parks.** Some parks have only one or two trails in the data. A park-level estimate built on two trails isn't worth much, so I kept parks with at least 10 trails. That leaves 44 parks.
+4. **US units.** Most of my readers think in miles and feet, so I converted length to miles and elevation gain to feet.
+
+```{r}
+#| label: clean
+yes_no <- function(x) factor(if_else(x, "Yes", "No"), levels = c("No", "Yes"))
+
+trails <- trails_raw |>
+  filter(number_of_reviews > 0, length_meters > 0) |>
+  filter(n() >= 10, .by = park_name) |>
+  mutate(
+    length_miles        = length_meters / 1609.344,
+    elevation_gain_feet = elevation_gain_meters * 3.28084,
+    park_name     = as_factor(park_name),
+    route_type    = fct_relevel(as_factor(route_type), "out and back"),
+    difficulty    = as_factor(difficulty_rating),
+    across(c(has_views, has_waterfall, has_wildlife), yes_no)
+  )
+
+trails |>
+  summarise(trails = n(), parks = n_distinct(park_name))
+```
+
+That leaves `r count(trails) |> pull(n)` trails across `r trails |> distinct(park_name) |> count() |> pull(n)` parks.
+
+Length and elevation are extremely right-skewed. The median trail is about 6.5 miles, but a handful of backcountry routes run over 100.
+
+```{r}
+#| label: plot-skew
+#| fig-height: 3.5
+trails |>
+  select(`Length (miles)` = length_miles, `Elevation gain (feet)` = elevation_gain_feet) |>
+  pivot_longer(everything(), names_to = "measure", values_to = "value") |>
+  ggplot(aes(value)) +
+  geom_histogram(bins = 50, fill = "#5b7083") +
+  facet_wrap(~ measure, scales = "free") +
+  labs(x = NULL, y = "Trails")
+```
+
+Because of that, I model them on the log scale. Practically, going from a 2 to a 4 mile hike is a much bigger change in experience than going from 50 to 52, and logs capture that. I used `log1p()` for elevation because 25 trails have 0 feet of gain, and `log(0)` is undefined.
+
+## The Model: What Drives a Trail's Rating
+
+The response is `average_rating`. Here's what goes in and why:
+
+- **`park_name`:** the whole point of the leaderboard. I need park effects estimated *after* adjusting for everything else.
+- **`log(length_miles)` and `log1p(elevation_gain_feet)`:** the physical size of the trail. Without these, a park full of short, flat strolls would look different from a rugged park for reasons that have nothing to do with the park itself.
+- **`difficulty`:** the rating captures things length and elevation don't. I treat it as a factor since the 1/3/5/7 codes are categories, not evenly spaced measurements.
+- **`has_waterfall` and `has_wildlife`:** two of the three "payoff" features I want to price out. If I left them out, part of their effect could leak into the park estimates.
+- **`route_type * has_views`:** route layout, views, and their interaction. The idea is that an out and back trail makes you see the same ground twice, so it may need a payoff like a view to feel worth it, while a loop is interesting all the way around.
+
+I left out `number_of_reviews`. It's more of a *result* of a trail being popular than a trait of the trail, and putting it on the right side of the model would muddy what the other coefficients mean. `city_name` mostly duplicates `park_name`.
+
+```{r}
+#| label: fit
+trail_model <- lm(
+  average_rating ~ park_name + log(length_miles) + log1p(elevation_gain_feet) +
+    difficulty + has_waterfall + has_wildlife + route_type * has_views,
+  data = trails
+)
+
+# Coefficients for the trail features (park effects shown later via emmeans)
+tidy(trail_model) |>
+  filter(!str_detect(term, "park_name")) |>
+  mutate(across(where(is.numeric), \(x) round(x, 4)))
+
+glance(trail_model) |>
+  select(r.squared, adj.r.squared, nobs)
+```
+
+The model explains about 18% of the variation in ratings. That's modest, and honestly what I expected. Ratings are piled up between 4 and 5 and depend on a lot the dataset can't see, like weather, crowds, and personal taste. But the question isn't "can I predict a trail's exact rating." It's "which features push ratings up or down, holding everything else fixed," and the model can answer that.
+
+A quick read of the physical covariates: more elevation gain goes with **higher** ratings, since people like earning their view, while longer trails, at the same elevation gain, rate slightly **lower**.
+
+## What Each Trail Feature Is Worth
+
+### Do Views Matter More on Some Routes?
+
+I test the `route_type:has_views` term with Type II sums of squares at **α = 0.05**. Type II tests each term after adjusting for the others at the same level, which is what I want when there's an interaction in the model.
+
+```{r}
+#| label: anova
+Anova(trail_model, type = 2) |>
+  tidy()
+```
+
+The interaction has **F = 3.92 on 2 and 3091 df, p = 0.020**. Since 0.020 < 0.05, I reject the null hypothesis that the effect of views is the same for every route type. **There is a statistically meaningful interaction:** how much a view is worth depends on the trail's layout, so it stays in the model.
+
+```{r}
+#| label: plot-interaction
+#| fig-width: 8
+#| fig-height: 5.2
+view_route <- emmeans(trail_model, ~ has_views | route_type)
+
+view_df <- summary(view_route) |>
+  as_tibble() |>
+  mutate(route = fct_recode(route_type,
+                            "Out and back" = "out and back",
+                            "Loop" = "loop",
+                            "Point to point" = "point to point"))
+
+# size of the view effect on out and back trails, and where to put its label
+oab <- view_df |>
+  filter(route == "Out and back") |>
+  summarise(gap     = emmean[has_views == "Yes"] - emmean[has_views == "No"],
+            label_y = max(upper.CL) + 0.04)
+oab_gap     <- pull(oab, gap)
+oab_label_y <- pull(oab, label_y)
+
+ggplot(view_df, aes(x = route, y = emmean, color = has_views)) +
+  geom_linerange(aes(ymin = lower.CL, ymax = upper.CL),
+                 linewidth = 1.1, position = position_dodge(0.45)) +
+  geom_point(size = 4, position = position_dodge(0.45)) +
+  annotate("text", x = 1, y = oab_label_y,
+           label = str_glue("+{round(oab_gap, 2)} stars"),
+           color = "#1d6b52", fontface = "bold", size = 4.2) +
+  scale_color_manual(values = c(No = "#9aa3ad", Yes = "#1d6b52"),
+                     labels = c(No = "Without views", Yes = "With views")) +
+  scale_y_continuous(labels = scales::label_number(accuracy = 0.1)) +
+  labs(title = "Views add the most to out-and-back trails",
+       subtitle = "Average rating after accounting for length, climb, difficulty, park, and features",
+       x = NULL, y = "Average rating (stars)", color = NULL) +
+  theme_minimal(base_size = 14) +
+  theme(plot.title = element_text(face = "bold"),
+        plot.subtitle = element_text(color = "grey35", margin = margin(b = 10)),
+        legend.position = "top", legend.justification = "left",
+        panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(),
+        axis.text.x = element_text(size = 13, color = "grey15"),
+        plot.title.position = "plot")
+```
+
+The plot tells the story. The gap between "views" and "no views" is widest for **out and back** trails and nearly closes for **loops**. For point to point routes it actually flips, but only 16 of those trails lack views, so that estimate is very noisy and I wouldn't read much into it.
+
+### Loops vs. Out and Backs
+
+If two trails are identical in park, length, climb, difficulty, and features, does a loop still win?
+
+```{r}
+#| label: route-emm
+route_emm <- emmeans(trail_model, ~ route_type)
+
+summary(route_emm) |>
+  as_tibble()
+
+pairs(route_emm, adjust = "tukey") |>
+  summary() |>
+  as_tibble()
+```
+
+**The loop is the crowd favorite.** Using a Tukey adjustment at α = 0.05, loops rate about 0.10 stars higher than out and backs, and that difference is statistically significant. Point to point trails score highest of all, likely because they're the big-day routes where every step covers new ground.
+
+### Waterfalls, Wildlife, and Views
+
+Each contrast below is the change in expected rating when the feature is present, with everything else held fixed.
+
+```{r}
+#| label: features
+waterfall_eff <- contrast(emmeans(trail_model, ~ has_waterfall), "revpairwise")
+wildlife_eff  <- contrast(emmeans(trail_model, ~ has_wildlife),  "revpairwise")
+views_eff     <- contrast(view_route, "revpairwise")
+
+feature_effects <- bind_rows(
+  summary(waterfall_eff, infer = TRUE) |> as_tibble() |> mutate(feature = "Waterfall"),
+  summary(wildlife_eff,  infer = TRUE) |> as_tibble() |> mutate(feature = "Wildlife"),
+  summary(views_eff,     infer = TRUE) |> as_tibble() |>
+    mutate(feature = str_glue("Views ({route_type})"))
+) |>
+  select(feature, estimate, lower.CL, upper.CL, p.value)
+
+feature_effects |>
+  mutate(across(where(is.numeric), \(x) round(x, 3)))
+```
+
+1. **Waterfall: +0.10 stars.** Clearly positive, and the same on every trail.
+2. **Wildlife: +0.03 stars.** Small and not statistically significant. Wildlife sightings are hit or miss, so this makes sense.
+3. **Views depend on the route.** About +0.16 stars on out and backs, but no significant effect on loops or point to point trails.
+
+```{r}
+#| label: plot-features
+#| fig-height: 4
+feature_effects |>
+  mutate(feature = fct_reorder(feature, estimate)) |>
+  ggplot(aes(x = estimate, y = feature)) +
+  geom_vline(xintercept = 0, color = "grey60") +
+  geom_errorbarh(aes(xmin = lower.CL, xmax = upper.CL), height = 0.2) +
+  geom_point(size = 3, color = "#1d6b52") +
+  labs(title = "What each landmark adds to a trail's rating",
+       x = "Change in expected rating (stars)", y = NULL)
+```
+
+**So which landmark pays off most?** It depends on how you ask. The single biggest bump is **views on an out and back trail**. But that's conditional: on a loop the view barely matters. The **waterfall** is the more reliable payoff, since it helps on every type of trail. If I were designing a trail, I'd send it past a waterfall. If I were stuck with an out and back, I'd make sure it ends at a view.
+
+## Ranking the Parks Fairly
+
+Ranking parks by raw average rating isn't fair. A park full of short, scenic boardwalks can look great next to a park full of long, brutal routes for reasons that have nothing to do with how good the park is. The estimated marginal means below compare every park on the same footing: same length, same climb, same difficulty, same layout, and the same mix of features.
+
+```{r}
+#| label: parks
+park_emm <- emmeans(trail_model, ~ park_name) |>
+  summary() |>
+  as_tibble()
+
+raw_avg <- trails |>
+  summarise(raw_mean = mean(average_rating), n_trails = n(), .by = park_name)
+
+leaderboard <- park_emm |>
+  left_join(raw_avg, by = "park_name") |>
+  arrange(desc(emmean)) |>
+  mutate(adj_rank = row_number(),
+         raw_rank = min_rank(desc(raw_mean))) |>
+  select(adj_rank, park_name, emmean, lower.CL, upper.CL, raw_mean, raw_rank, n_trails)
+
+knitr::kable(leaderboard, digits = 2,
+             col.names = c("Adj. rank", "Park", "Adjusted mean", "Lower 95%",
+                           "Upper 95%", "Raw mean", "Raw rank", "Trails"))
+```
+
+```{r}
+#| label: plot-parks
+#| fig-height: 10
+leaderboard |>
+  mutate(park = fct_reorder(str_remove(park_name, " National Park"), emmean),
+         top  = adj_rank == 1) |>
+  ggplot(aes(x = emmean, y = park, color = top)) +
+  geom_errorbarh(aes(xmin = lower.CL, xmax = upper.CL), height = 0.3) +
+  geom_point(size = 2.5) +
+  scale_color_manual(values = c(`FALSE` = "#5b7083", `TRUE` = "#d4a017"), guide = "none") +
+  labs(title = "The adjusted National Park leaderboard",
+       subtitle = "Expected rating for an identical trail placed in each park",
+       x = "Adjusted mean rating", y = NULL)
+```
+
+**The gold standard is Canyonlands National Park**, with an adjusted mean of **4.69**. On raw averages it's only 6th. Its trails tend to be long, exposed desert routes, and once the model accounts for that, hikers there come out happier than anywhere else. Channel Islands and Haleakalā are right behind it, and their confidence intervals overlap a lot. So the fair summary is that those three are a statistical tie at the top, with Canyonlands narrowly ahead.
+
+The biggest movers are interesting too. **Badlands** jumps from 30th raw to 11th adjusted, and **Petrified Forest** from 33rd to 17th. Both are parks where the trails are short and flat, and once you compare them to equally short, flat trails elsewhere, they hold up well. **Everglades** has the lowest raw average of any park but climbs to 37th once adjusted. At the bottom, **Mammoth Cave** and **Hot Springs** rank near last either way.
+
+## Can We Trust the Model?
+
+A blog post is only as trustworthy as the model behind it, so here are the standard checks.
+
+```{r}
+#| label: plot-diagnostics
+#| fig-height: 7
+diag_df <- augment(trail_model)
+
+p1 <- ggplot(diag_df, aes(.fitted, .std.resid)) +
+  geom_point(alpha = 0.3) +
+  geom_hline(yintercept = 0, color = "red") +
+  geom_smooth(se = FALSE, color = "steelblue") +
+  labs(title = "Residuals vs. fitted", x = "Fitted rating", y = "Standardized residual")
+p2 <- ggplot(diag_df, aes(sample = .std.resid)) +
+  stat_qq(alpha = 0.3) + stat_qq_line(color = "red") +
+  labs(title = "Normal Q-Q", x = "Theoretical quantiles", y = "Sample quantiles")
+p3 <- ggplot(diag_df, aes(.std.resid)) +
+  geom_histogram(bins = 40, fill = "#5b7083", color = "white") +
+  labs(title = "Residual distribution", x = "Standardized residual", y = "Count")
+
+(p1 | p2) / p3
+```
+
+**Linearity: OK.** The line in the residuals vs. fitted plot sits flat on zero, so there's no pattern the model is missing.
+
+**Equal variance: some violation.** The spread narrows for higher-rated trails, because ratings can't go above 5 stars.
+
+**Normality: violated.** The residuals have a long lower tail, again because of the 5-star ceiling.
+
+**Independence: questionable.** Trails in the same park share weather, crowds, and reviewers, and the data isn't a random sample of trails.
+
+**What this means.** With over 3,000 trails, the estimates are still reliable, but the p-values and intervals are a little less trustworthy than they look. I'm confident in the direction and rough size of each effect, but I'd hold the exact park rankings loosely.
+
+## Key Takeaways
+
+The answer to "what makes a trail great" isn't just "a good view." After controlling for park, distance, climb, and difficulty:
+
+- A **waterfall** is the most consistent upgrade.
+- A **view** is worth the most on an **out and back**, where it's the payoff for retracing your steps. On a loop, it hardly matters.
+- **Loops** beat **out and backs** by about a tenth of a star.
+- Hikers reward **climbing**, but not just extra miles.
+- **Wildlife** isn't a reliable driver of ratings.
+
+And if you want the best odds of a five-star day on the trail, regardless of how hard a hike you pick, head to **Canyonlands**.
+
+The full code is above. Feel free to dig in, and reach out if you have questions about the approach.

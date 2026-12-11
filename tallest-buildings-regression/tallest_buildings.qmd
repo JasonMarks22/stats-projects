@@ -1,0 +1,296 @@
+---
+title: "Unit 4 Project: Simple Linear Regression"
+subtitle: "Webscraping and Regression"
+author: "Jason Marks"
+format:
+  html:
+    embed-resources: true
+    
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: packages
+library(tidyverse)
+library(rvest)
+library(broom)
+library(patchwork)
+library(moments)   # skewness()
+```
+
+# Part 1: Getting the Data
+
+## Question 1: Webscrape the data
+
+**AI prompt used:**
+
+```text
+From this website https://en.wikipedia.org/wiki/List_of_tallest_buildings
+webscrape the tallest buldings data from wikipedia. The cleaned dataset must contain
+three columns: building, floors, and height. Also walk me through what each line of code you do 
+does and why. Also make sure this is in tidyverse R. use my notes and follow the same syntax. Explain to me how 
+this code works and why you decided to do it this way, along with other options I could do. 
+```
+
+```{r}
+#| label: scrape
+url <- "https://en.wikipedia.org/wiki/List_of_tallest_buildings"
+
+# read every <table> on the page into a list of data frames
+tables <- read_html(url) %>%
+  html_table()
+
+# keep the table that has a Floors column
+bldg_raw <- tables %>%
+  keep(~ any(str_detect(names(.x), "Floors"))) %>%
+  pluck(1)
+
+# give blank/duplicate column names a unique name
+names(bldg_raw)[names(bldg_raw) == ""] <- "blank"
+names(bldg_raw) <- make.unique(names(bldg_raw))
+
+# find the columns we need by pattern (Wikipedia names can include footnotes)
+height_cols <- names(bldg_raw)[str_detect(names(bldg_raw), "Height")]
+ft_col <- height_cols[map_lgl(bldg_raw[height_cols], ~ "ft" %in% .x)]  # column whose sub-header says "ft"
+if (length(ft_col) == 0) ft_col <- height_cols[2]                      # backup: 2nd Height column is ft
+name_col  <- names(bldg_raw)[str_detect(names(bldg_raw), "Name|Building")][1]
+floor_col <- names(bldg_raw)[str_detect(names(bldg_raw), "Floors")][1]
+
+buildings <- bldg_raw %>%
+  select(Building = all_of(name_col), Floors = all_of(floor_col), Height = all_of(ft_col[1])) %>%
+  mutate(Floors = parse_number(as.character(Floors)),
+         Height = parse_number(as.character(Height))) %>%
+  filter(!is.na(Floors), !is.na(Height))                # drops the "m / ft" sub-header row
+
+head(buildings)
+```
+
+## What the Code Is Doing ## 
+I used rvest to download all the tables from the Wikipedia page and kept the one that lists each buildings floors and height. The height columnwas converted to plain numbers in feet with commas and notes removed. I checked the results against the website the Burj Khalifa shows 163 floors and 2,717 ft, which matches the site.
+
+# Part 2: Exploratory Data Analysis
+
+## Question 2: Summary statistics
+
+```{r}
+#| label: summary
+buildings %>%
+  summarise(n           = n(),
+            min_height  = min(Height),
+            max_height  = max(Height),
+            mean_height = mean(Height),
+            min_floors  = min(Floors),
+            max_floors  = max(Floors),
+            mean_floors = mean(Floors))
+```
+
+## Info about the Data ##
+
+The dataset has 98 buildings. Heights range from 1,148 feet to 2,717 feet. The average being 1,372. Floors range from 54 to 163 and the average of 86. Every building is over roughly 1,150 feet because thats the cutoff for the list. This data only describes very tall buildings. The Burj Khalifa is the tallest building and has the most floors. 
+
+
+## Question 3: Scatterplot
+
+```{r}
+#| label: scatter
+ggplot(buildings, aes(x = Floors, y = Height)) +
+  geom_point() +
+  geom_text(data = filter(buildings, Building == "Burj Khalifa"),
+            aes(label = Building), hjust = 1.1) +
+  labs(title = "Height vs. Floors of the World's Tallest Buildings",
+       x = "Floors (above ground)", y = "Height (ft)") +
+  theme_bw()
+```
+
+## ScatterPlot analysis ##
+There is a positive, roughly linear relationship: buildings with more floors tend to be taller. The relationship is fairly strong, but buildings with the same number of floors can still differ by a few hundred feet. The Burj Khalifa stands out in the top right, far from every other building.
+
+
+# Part 3: Fitting the Model
+
+## Question 4: Fit the model
+
+```{r}
+#| label: fit
+mod <- lm(Height ~ Floors, data = buildings)
+coef(mod)
+summary(mod)
+```
+
+## Estimated Regression Equation ##
+
+- Estimated equation: $\widehat{\text{Height}} = `r round(coef(mod)[1], 2)` + `r round(coef(mod)[2], 2)` \cdot \text{Floors}$
+
+## Question 5: Interpret the slope
+
+### Slope Notes ###
+
+The slope is 11.9, so each additional floor is associated with about 11.9 more feet of predicted height, on average. For example, a 100-floor building is predicted to be about 119 feet taller than a 90-floor building. This describes the average trend, not an exact rule for every building.
+
+## Question 6: Interpret the intercept
+
+### Intercept  Explaination ###
+
+The intercept says a building with 0 floors would be about 346 feet tall. That has no real meaning, because a building can’t have 0 floors and the smallest building in the data has 54. Using the model that far outside the data is called extrapolation, and the results aren’t reliable.
+
+
+## Question 7: R Squared
+
+```{r}
+#| label: r2
+summary(mod)$r.squared
+```
+
+### R Squared Interpretation & Speculation ###
+
+R Squared is the percent of the variation in height that the model explains. Here R Squared is about 0.65, so the number of floors explains about 65% of the differences in building height. The other 35% could come from things like spire height, how tall each floor is (offices usually have taller floors than apartments), what the building is used for, and when it was built.
+
+# Part 4: Checking Regression Assumptions
+
+```{r}
+#| label: augment
+aug <- augment(mod)   # adds fitted values (.fitted) and residuals (.resid)
+```
+
+## Question 8: Linearity
+
+The scatterplot follows a straight-line pattern with no curve, so a linear model is a reasonable choice.
+
+## Question 9: Independence
+
+The buildings aren’t fully independent. They were not randomly sampled; they were picked because they’re tall, which is the variable we’re predicting. Some buildings are clearly related: twin towers like Petronas Towers 1 and 2 share the same design and height, and buildings in the same city follow the same building rules. So the independence assumption is questionable.
+
+## Question 10: Normality
+
+```{r}
+#| label: normality
+ggplot(aug, aes(x = .resid)) +
+  geom_density(fill = "steelblue", alpha = 0.5) +
+  labs(title = "Density of Residuals (Height ~ Floors)", x = "Residual (ft)", y = NULL) +
+  theme_bw()
+
+skewness(aug$.resid)
+```
+
+### Normality Assumption ###
+
+A residual is the difference between a buildings actual height and the height the model predicts. Skewness measures how lopsided a distribution is: 0 means perfectly balanced, and values between −0.5 and 0.5 are close to balanced. The residuals have a skewness of about 0.12, and the density plot looks roughly bell-shaped, so the normality assumption appears to be met.
+
+## Question 11: Equal variance
+
+```{r}
+#| label: equal-var
+ggplot(aug, aes(x = .fitted, y = .resid)) +
+  geom_point() +
+  geom_hline(yintercept = 0, color = "red") +
+  labs(title = "Residuals vs. Fitted (Height ~ Floors)", x = "Fitted height (ft)", y = "Residual (ft)") +
+  theme_bw()
+```
+### Equal Variance Residuals ### 
+If this assumption holds, the residuals should form an even band around zero. Instead, the spread gets wider as the predicted height increases, forming a fan shape, so the models errors are bigger for taller buildings. The equal variance assumption appears to be somewhat violated.
+
+## Question 12: Log transformations
+
+```{r}
+#| label: transforms
+mod_logy   <- lm(log(Height) ~ Floors, data = buildings)
+mod_logx   <- lm(Height ~ log(Floors), data = buildings)
+mod_loglog <- lm(log(Height) ~ log(Floors), data = buildings)
+
+# residuals vs fitted for each transformed model
+p_logy <- ggplot(augment(mod_logy), aes(.fitted, .resid)) +
+  geom_point() + geom_hline(yintercept = 0, color = "red") +
+  labs(title = "log(Height) ~ Floors", x = "Fitted", y = "Residual") + theme_bw()
+
+p_logx <- ggplot(augment(mod_logx), aes(.fitted, .resid)) +
+  geom_point() + geom_hline(yintercept = 0, color = "red") +
+  labs(title = "Height ~ log(Floors)", x = "Fitted", y = "Residual") + theme_bw()
+
+p_loglog <- ggplot(augment(mod_loglog), aes(.fitted, .resid)) +
+  geom_point() + geom_hline(yintercept = 0, color = "red") +
+  labs(title = "log(Height) ~ log(Floors)", x = "Fitted", y = "Residual") + theme_bw()
+
+p_logy + p_logx + p_loglog
+
+# residual density for the log(Height) model
+ggplot(augment(mod_logy), aes(x = .resid)) +
+  geom_density(fill = "steelblue", alpha = 0.5) +
+  labs(title = "Density of Residuals: log(Height) ~ Floors", x = "Residual", y = NULL) +
+  theme_bw()
+
+# compare skewness and R^2 across models
+tibble(model= c("Height ~ Floors", "log(Height) ~ Floors",
+                    "Height ~ log(Floors)", "log(Height) ~ log(Floors)"),
+       skewness= c(skewness(resid(mod)), skewness(resid(mod_logy)),
+                    skewness(resid(mod_logx)), skewness(resid(mod_loglog))),
+       r_squared= c(summary(mod)$r.squared, summary(mod_logy)$r.squared,
+                     summary(mod_logx)$r.squared, summary(mod_loglog)$r.squared))
+```
+
+### Log Transformation Explaination ###
+
+I tried logging Height, Floors, and both, then re-checked the residual plots and skewness for each. Logging Floors lowered R² to about 0.56–0.57, and on its own it made the residuals more lopsided (skewness about 0.80). Logging Height did the most to fix the fan shape while keeping the residuals roughly symmetric (skewness about −0.25) and R squared nearly unchanged (0.64). None of the models were perfect, but I chose log(Height) ~ Floors because its assumptions are the most reasonably satisfied, and I use it for the rest of the analysis.
+
+# Part 5: Sensitivity to Influential Points
+
+## Question 13: The Burj Khalifa
+
+```{r}
+#| label: burj-plot
+ggplot(buildings, aes(x = Floors, y = log(Height))) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE, color = "red") +
+  geom_point(data = filter(buildings, Building == "Burj Khalifa"), color = "orange", size = 4) +
+  geom_text(data = filter(buildings, Building == "Burj Khalifa"),
+            aes(label = Building), hjust = 1.15) +
+  labs(title = "log(Height) vs. Floors, Burj Khalifa highlighted",
+       x = "Floors", y = "log(Height in ft)") +
+  theme_bw()
+
+# leverage (.hat): how far a point's Floors value is from the average
+augment(mod_logy) %>%
+  mutate(Building = buildings$Building) %>%
+  arrange(desc(.hat)) %>%
+  select(Building, Floors, .hat, .cooksd) %>%
+  head(5)
+```
+
+### Outsized influence explaination ###
+The Burj Khalifa has 163 floors, compared with 128 for the next-highest building and an average of about 86, so it sits alone far to the right of the plot. A point whose x-value is far from the average has high leverage, meaning it can pull the regression line toward itself. With no other buildings nearby to balance it, this one building could change the line much more than any other single building.
+
+## Question 14: Re-fit without the Burj Khalifa
+
+```{r}
+#| label: no-burj
+buildings_nb <- buildings %>%
+  filter(Building != "Burj Khalifa")
+
+mod_nb <- lm(log(Height) ~ Floors, data = buildings_nb)
+coef(mod_nb)
+summary(mod_nb)$r.squared
+```
+
+### New Estimated Regression Equation (minus Burj Khalifa) ###
+
+- New equation: $\widehat{\log(\text{Height})} = `r round(coef(mod_nb)[1], 4)` + `r round(coef(mod_nb)[2], 4)` \cdot \text{Floors}$
+
+## Question 15: Compare the models
+
+```{r}
+#| label: compare
+tibble(term = c("Intercept (beta0)", "Slope (beta1)", "R-squared"),
+       with_burj    = c(coef(mod_logy), summary(mod_logy)$r.squared),
+       without_burj = c(coef(mod_nb),   summary(mod_nb)$r.squared))
+```
+
+|                 | With Burj Khalifa | Without Burj Khalifa |
+|-----------------|-------------------|----------------------|
+| $\hat\beta_0$   | `r round(coef(mod_logy)[1], 4)` | `r round(coef(mod_nb)[1], 4)` |
+| $\hat\beta_1$   | `r round(coef(mod_logy)[2], 4)` | `r round(coef(mod_nb)[2], 4)` |
+| $R^2$           | `r round(summary(mod_logy)$r.squared, 3)` | `r round(summary(mod_nb)$r.squared, 3)` |
+
+### Q15 Explaination
+
+Without the Burj Khalifa, the slope got a little flatter, which means the Burj was pulling the line upward. The intercept rose slightly to make up for it. Surprisingly, R² went down instead of up. That’s because the Burj fits the overall trend and stretches the range of floors, which made the relationship look stronger than it is for typical tall buildings. Removing just one of 98 buildings noticeably changed the model, so it’s important to check extreme points before trusting a regression. (AI disclosure I did get AI to help me with this table and making it)

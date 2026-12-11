@@ -1,0 +1,220 @@
+---
+title: "Does the ROC Make a Difference?"
+subtitle: "Analyzing Home Field Advantage in BYU Athletics"
+format: 
+  html:
+      embed-resources: true
+execute:
+  echo: true
+  warning: true
+  message: true
+  error: true
+---
+
+# Executive Summary 
+
+This report looks at whether BYU teams do better at home than away. Out of 544 games, BYU won 76% at home and only 47% away, and this difference is statistically significant. Five of the six teams had a significant home advantage, ranging from about 23 to 37 percentage points. But since this is observational data, we can't say the ROC causes it. Travel, being used to the home venue, altitude, and scheduling could also play a part.
+
+# Data Description 
+
+The dataset has 622 BYU games from several recent seasons, pulled from the official schedules on byucougars.com. Each row is one game. The main variables we used are `sport` (basketball, football, soccer, or volleyball), `team` (men's or women's), `location_type` (home, away, or neutral), and `result_clean` (win, loss, tie, etc.). There are six teams in the data: men's and women's basketball, men's and women's volleyball, men's football, and women's soccer.
+
+# Data Wrangling and EDA
+
+```{r}
+#| echo: true
+library(tidyverse)
+## Load data and check original size
+byu <- vroom::vroom("BYU_home_field_full_dataset.csv")
+dim(byu)
+table(byu$result_clean)   # check raw values: shows "Win " and "Loss " with extra spaces
+
+## Keep only home and away games (remove neutral sites)
+byu <- byu %>%
+  filter(location_type%in%c("Home", "Away"))
+## Remove extra spaces from results so "Win " matches "Win"
+byu <- byu %>%
+  mutate(result_clean = str_trim(result_clean)) 
+## Keep only wins and losses (remove ties, other, scheduled)
+byu <- byu %>%
+  filter(result_clean%in%c("Win", "Loss"))
+## Keep needed variables, convert to factors (Home as baseline), rename
+byu <- byu %>%
+  select(sport, team, location_type, result_clean) %>%
+  mutate(sport=factor(sport),
+         team=factor(team),
+         location_type=factor(location_type, levels=c("Home", "Away")),
+         result_clean=factor(result_clean)) %>%
+  rename(loc = "location_type", result = "result_clean")
+
+dim(byu)
+```
+## Data Cleaning
+
+After cleaning, the dataset contains 544 games and 4 variables (sport, team, loc, and result). The original dataset had 622 games and 10 variables, so 78 games (about 12.5%) were removed. Of these, 55 were neutral-site games, which were excluded because neither team had a home crowd. The other 23 were games that did not end in a win or loss (21 ties, 1 game labeled "Other," and 1 game still listed as "Scheduled"). The number of variables dropped from 10 to 4 because we kept only the variables needed for the analysis.
+
+
+```{r}
+## Number of games for each sport-team combination (with totals)
+
+table(byu$sport, byu$team) %>%
+  addmargins()
+
+table(byu$loc)
+
+table(byu$loc, byu$result)
+
+## Row proportions: compare win rate at home vs away (each row sums to 1)
+table(byu$loc, byu$result) %>%
+  prop.table(margin = 1)
+
+## Proportion bar plot: share of wins and losses at home vs away
+ggplot(data=byu, aes(x=loc, fill=result)) +
+  geom_bar(position="fill") +
+  labs(
+    title = "Win Proportion: Home vs Away",
+    x = "Game Location",
+    y = "Proportion of Games",
+    fill = "Result"
+   )
+## Win rate by sport and location
+byu %>%
+  mutate(win = result == "Win") %>%
+  group_by(sport, loc) %>%
+  summarize(win_rate = mean(win)) %>%
+  ggplot(aes(x = sport, y = win_rate, fill = loc)) +
+  geom_col(position = "dodge") +
+  labs(
+    y = "Win Rate",
+    x = "Sport",
+    fill = "Location",
+    title = "Home vs Away Win Rates by Sport"
+  )
+
+```
+
+
+
+
+   
+# Exploratory Data Analysis
+
+The cleaned data include 544 games across four sports and six teams. BYU won 76% of home games versus 47% of away games, and every sport showed higher home win rates. The gap was largest in basketball (32 points) and smallest in football (24 points), though formal testing is needed to confirm these differences. Home win rates were consistently high across all the different sports, while away win rates varied more Widely.
+
+# Statistical Analysis
+
+## Overall Test
+
+
+
+
+
+### Hypotheses 
+$$
+\begin{aligned}
+H_0 &: \text{Location and outcome are not related (independent)} \\
+H_A &: \text{Location and outcome are related (associated)}
+\end{aligned}
+$$
+
+### Checking Test Assumptions
+
+```{r}
+overall_test <- chisq.test(table(byu$loc, byu$result))
+overall_test$expected 
+
+```
+
+All expected counts are well above 5 (the smallest is about 91), so the chi-square approximation is appropriate and we can trust the p-value from the test.
+
+### Results
+
+```{r}
+
+overall_test$p.value
+```
+
+Based on the test, there is strong evidence that game location and outcome are associated, with BYU winning more often at home. This result is consistent with the ROC having a positive impact, but it does not prove the ROC causes better performance, since other home-field factors could explain the difference.
+
+## Results by Team
+  
+```{r}
+## Find distinct teams
+teams <- byu %>%
+  distinct(sport, team)
+
+## Storage variables
+pvalue <- rep(NA, nrow(teams))
+is_reliable <- rep(NA, nrow(teams))
+
+## Run test for each team
+for(i in 1:nrow(teams)){
+  ## Filter down to just one team
+  team_data <- byu %>%
+    filter(sport==teams$sport[i], team==teams$team[i])
+  
+  ## Run the test
+  chi2_test <- chisq.test(table(team_data$loc, team_data$result))
+  
+  ## Store if OK and pvalue
+  is_reliable[i] <- sum(chi2_test$expected<5)==0
+  pvalue[i] <- chi2_test$p.value
+
+}
+
+## Augment data to have test results
+teams %>%
+  mutate(is_reliable=is_reliable, pvalue=round(pvalue,3))
+ 
+```
+
+
+
+Five of the six teams show statistically significant evidence  of a relationship between game location and outcome. Men's football was the only team without significant results (p = 0.158), likely because it has the smallest sample (45 games) rather than because no home advantage exists. Women's soccer was very close to being above set level of signficance (p = 0.049). These results largely match the exploratory analysis.
+
+## Size of Home-Field Advantage
+```{r}
+## Find the distinct teams
+teams <- byu %>%
+  distinct(sport, team)
+
+## Storing across the loop
+lower <- rep(NA, nrow(teams))
+upper <- rep(NA, nrow(teams))
+est <- rep(NA, nrow(teams))
+
+## Loop Through Distinct Teams and get CI
+for(i in 1:nrow(teams)){
+  ## Filter Data Down to just the specific team
+  team_data <- byu %>%
+    filter(sport==teams$sport[i], team==teams$team[i])
+  
+  ## Summarize that teams win data for home and away
+  team_data <- team_data %>%
+    group_by(loc) %>%
+    summarize(n=n(), wins=sum(result=="Win"))
+  
+  ## Calculate the CI using prop.test()
+  team_ci <- prop.test(x=team_data$wins,
+            n=team_data$n)
+  
+  ## Store the diff in win pct and 95% CI
+  lower[i] <- team_ci$conf.int[1]
+  upper[i] <- team_ci$conf.int[2]
+  est[i] <- team_ci$estimate[1]-team_ci$estimate[2]
+  
+}
+teams %>% 
+  mutate(lower=lower,
+         estimate=est,
+         upper=upper)
+
+```
+
+
+All six teams won more often at home. Five of the six 95% confidence intervals lie entirely above zero, providing evidence of a real home advantage. While football's intervalincludes zero, so its advantage is not statistically clear. The intervals are also wide, meaning the exact size of each team's advantage is uncertain, especially for teams with fewer games like football and men's volleyball.
+
+
+# Conclusions
+
+We can't say the ROC causes BYU to win more at home for any sport. This is observational data, so it only shows that location and outcome are related, not why. Other factors could explain the home advantage, like travel, being used to the home venue, Provo's altitude, referee bias, and scheduling easier opponents at home. These all come with playing at home whether the ROC is there or not, so we can't separate the crowd from everything else. Comparing BYU's results against the same opponents at home and away would help control for opponent strength. Comparing BYU to other schools would show if BYU's home advantage is unusually large.

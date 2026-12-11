@@ -1,0 +1,623 @@
+﻿date_text,sport,team,season_label,season_start,opponent,location,location_type,result_raw,result_clean
+"Sat., Sep. 3",Football,Men,2022,2022,Baylor,"LaVell Edwards Stadium, Provo, Utah",Home,W 26-20,Win
+"Sat., Sep. 17",Football,Men,2022,2022,Oregon,"Autzen Stadium, Eugene, Oregon",Away,L 20-41,Loss
+"Sat., Sep. 24",Football,Men,2022,2022,Wyoming,"LaVell Edwards Stadium, Provo, Utah",Home,W 38-24,Win
+"Thu., Sep. 29",Football,Men,2022,2022,Utah State,"LaVell Edwards Stadium, Provo, Utah",Home,W 38-26,Win
+"Sat., Oct. 8",Football,Men,2022,2022,Notre Dame,"Allegiant Stadium, Las Vegas, Utah",Neutral,L 20-28,Loss
+"Sat., Oct. 15",Football,Men,2022,2022,Arkansas,"LaVell Edwards Stadium, Provo, Utah",Home,L 35-52,Loss
+"Sat., Oct. 22",Football,Men,2022,2022,Liberty,"Arthur L. Williams Stadium, Lynchburg, Virginia",Away,L 14-41,Loss
+"Fri., Oct. 28",Football,Men,2022,2022,ECU,"LaVell Edwards Stadium, Provo, Utah",Home,L 24-27,Loss
+"Sat., Nov. 5",Football,Men,2022,2022,Boise State,"Albertsons Stadium, Boise, Idaho",Away,W 31-28,Win
+"Sat., Nov. 19",Football,Men,2022,2022,Utah Tech,"LaVell Edwards Stadium, Provo, Utah",Home,W 52-26,Win
+"Sat., Nov. 26",Football,Men,2022,2022,Stanford,"Stanford Stadium, Stanford, California",Away,W 35-26,Win
+"Sat., Dec. 17",Football,Men,2022,2022,SMU,"University Stadium, Albuquerque,",Neutral,W 24-23,Win
+"Sat., Sep. 2",Football,Men,2023,2023,Sam Houston,"LaVell Edwards Stadium, Provo, Utah",Home,W 14-0,Win
+"Sat., Sep. 9",Football,Men,2023,2023,Southern Utah,"LaVell Edwards Stadium, Provo, Utah",Home,W 41-16,Win
+"Sat., Sep. 16",Football,Men,2023,2023,Arkansas,"Donald W. Reynolds Razorback Stadium, Fayetteville, Arkansas",Away,W 38-31,Win
+"Sat., Sep. 23",Football,Men,2023,2023,Kansas,"David Booth Kansas Memorial Stadium, Lawrence, Kansas",Away,L 27-38,Loss
+"Fri., Sep. 29",Football,Men,2023,2023,Cincinnati,"LaVell Edwards Stadium, Provo, Utah",Home,W 35-27,Win
+"Sat., Oct. 14",Football,Men,2023,2023,TCU,"Amon G. Carter Stadium, Fort Worth, Texas",Away,L 11-44,Loss
+"Sat., Oct. 21",Football,Men,2023,2023,Texas Tech,"LaVell Edwards Stadium, Provo, Utah",Home,W 27-14,Win
+"Sat., Oct. 28",Football,Men,2023,2023,Texas,"Darrell K Royal-Texas Memorial Stadium, Austin, Texas",Away,L 6-35,Loss
+"Sat., Nov. 4",Football,Men,2023,2023,West Virginia,"Milan Puskar Stadium, Morgantown, West Virginia",Away,L 7-37,Loss
+"Sat., Nov. 11",Football,Men,2023,2023,Iowa State,"LaVell Edwards Stadium, Provo, Utah",Home,L 13-45,Loss
+"Sat., Nov. 18",Football,Men,2023,2023,Oklahoma State,"Boone Pickens Stadium, Stillwater, Oklahoma",Away,L 34-40,Loss
+"Sat., Aug. 31",Football,Men,2024,2024,Southern Illinois,"Provo, Utah / LaVell Edwards Stadium",Home,W 41-13,Win
+"Fri., Sep. 6",Football,Men,2024,2024,SMU,"Dallas, Texas / Gerald J. Ford Stadium",Away,W 18-15,Win
+"Sat., Sep. 14",Football,Men,2024,2024,Wyoming,"Laramie, Wyoming / War Memorial Stadium",Away,W 34-14,Win
+"Sat., Sep. 21",Football,Men,2024,2024,Kansas State,"Provo, Utah / LaVell Edwards Stadium",Home,W 38-9,Win
+"Sat., Sep. 28",Football,Men,2024,2024,Baylor,"Waco, Texas / McLane Stadium",Away,W 34-28,Win
+"Sat., Oct. 12",Football,Men,2024,2024,Arizona,"Provo, Utah / LaVell Edwards Stadium",Home,W 41-19,Win
+"Fri., Oct. 18",Football,Men,2024,2024,Oklahoma State,"Provo, Utah / LaVell Edwards Stadium",Home,W 38-35,Win
+"Sat., Oct. 26",Football,Men,2024,2024,UCF,"Orlando, Florida / FBC Mortgage Stadium",Away,W 37-24,Win
+"Sat., Nov. 9",Football,Men,2024,2024,Utah,"Salt Lake City, Utah / Rice-Eccles Stadium",Away,W 22-21,Win
+"Sat., Nov. 16",Football,Men,2024,2024,Kansas,"Provo, Utah / LaVell Edwards Stadium",Home,L 13-17,Loss
+"Sat., Nov. 23",Football,Men,2024,2024,Arizona State,"Tempe, Arizona / Mountain America Stadium",Away,L 23-28,Loss
+"Sat., Nov. 30",Football,Men,2024,2024,Houston,"Provo, Utah / LaVell Edwards Stadium",Home,W 30-18,Win
+"Sat., Dec. 28",Football,Men,2024,2024,Colorado,"San Antonio, Texas / Alamodome",Neutral,W 36-14,Win
+"Sat., Aug. 30",Football,Men,2025,2025,Portland State,"Provo, Utah / LaVell Edwards Stadium",Home,W 69-0,Win
+"Sat., Sep. 6",Football,Men,2025,2025,Stanford,"Provo, Utah / LaVell Edwards Stadium",Home,W 27-3,Win
+"Sat., Sep. 20",Football,Men,2025,2025,East Carolina,"Greenville, North Carolina / Dowdy-Ficklen Stadium",Away,W 34-13,Win
+"Sat., Sep. 27",Football,Men,2025,2025,Colorado,"Boulder, Colorado / Folsom Field",Away,W 24-21,Win
+"Fri., Oct. 3",Football,Men,2025,2025,West Virginia,"Provo, Utah / LaVell Edwards Stadium",Home,W 38-24,Win
+"Sat., Oct. 11",Football,Men,2025,2025,Arizona,"Tucson, Arizona / Arizona Stadium",Away,W 33-27,Win
+"Sat., Oct. 18",Football,Men,2025,2025,Utah,"Provo, Utah / LaVell Edwards Stadium",Home,W 24-21,Win
+"Sat., Oct. 25",Football,Men,2025,2025,Iowa State,"Ames, Iowa / Jack Trice Stadium",Away,W 41-27,Win
+"Sat., Nov. 8",Football,Men,2025,2025,Texas Tech,"Lubbock, Texas / Jones AT&T Stadium",Away,L 7-29,Loss
+"Sat., Nov. 15",Football,Men,2025,2025,TCU,"Provo, Utah / LaVell Edwards Stadium",Home,W 44-13,Win
+"Sat., Nov. 22",Football,Men,2025,2025,Cincinnati,"Cincinnati, Ohio / Nippert Stadium",Away,W 26-14,Win
+"Sat., Nov. 29",Football,Men,2025,2025,UCF,"Provo, Utah / LaVell Edwards Stadium",Home,W 41-21,Win
+"Sat., Dec. 6",Football,Men,2025,2025,Texas Tech,"Arlington, Texas / AT&T Stadium",Neutral,L 7-34,Loss
+"Sat., Dec. 27",Football,Men,2025,2025,Georgia Tech,"Orlando, Florida / Camping World Stadium",Neutral,W 25-21,Win
+"Sat., Nov. 12",Basketball,Women,2022-2023,2022,Montana State University-,"Marriott Center, Provo, Utah",Home,L 60-69,Loss
+"Tue., Nov. 15",Basketball,Women,2022-2023,2022,Washington State,"Cannon Event Center, Laie, Hawaii",Home,W 65-,Win
+"Sat., Nov. 19",Basketball,Women,2022-2023,2022,Carroll College (Montana),"Marriott Center, Provo, Utah",Home,W 71-,Win
+"Sat., Nov. 26",Basketball,Women,2022-2023,2022,Utah State,"Dee Glen Smith Spectrum, Logan, Utah",Away,W 64,Win
+"Sat., Dec. 10",Basketball,Women,2022-2023,2022,No. 23 Gonzaga,,Away,L 58-67,Loss
+"Mon., Dec. 19",Basketball,Women,2022-2023,2022,San Francisco,"Marriott Center, Provo, Utah",Home,W 78-,Win
+"Sat., Jan. 21",Basketball,Women,2022-2023,2022,Saint Mary's,,Away,W 74-,Win
+"Sat., Jan. 28",Basketball,Women,2022-2023,2022,Pacific,"Alex G. Spanos Center, Stockton, California",Away,L 66-79,Loss
+"Sat., Feb. 4",Basketball,Women,2022-2023,2022,Santa Clara,"Leavey Center, Santa Clara, California",Away,W 78-,Win
+"Sat., Feb. 18",Basketball,Women,2022-2023,2022,San Francisco,"War Memorial Gym, San Francisco, California",Away,L 59-72,Loss
+"Sat., Feb. 25",Basketball,Women,2022-2023,2022,No. 18 Gonzaga,"Marriott Center, Provo, Utah",Home,L 51-58,Loss
+"Mon., Feb. 27",Basketball,Women,2022-2023,2022,San Francisco,"Orleans Arena, Las Vegas,",Home,W 66-,Win
+"Mon., Mar. 6",Basketball,Women,2022-2023,2022,No. 16 Gonzaga,"Orleans Arena, Las Vegas,",Neutral,L 64-79,Loss
+"Fri., Mar. 17",Basketball,Women,2022-2023,2022,Rice,"Marriott Center, Provo, Utah",Home,L 67-71,Loss
+"Tue., Nov. 7",Basketball,Women,2023-2024,2023,Montana State,"Bozeman, Montana / Worthington Arena",Away,W 68-60,Win
+"Fri., Nov. 10",Basketball,Women,2023-2024,2023,Weber State,"Provo, Utah / Marriott Center",Home,W 77-49,Win
+"Tue., Nov. 14",Basketball,Women,2023-2024,2023,Utah Valley,"Provo, Utah / Marriott Center",Home,W 59-44,Win
+"Sat., Nov. 18",Basketball,Women,2023-2024,2023,Wake Forest,"Laie, Hawaii / Cannon Activities Center",Neutral,W 67-44,Win
+"Tue., Nov. 21",Basketball,Women,2023-2024,2023,Saint Louis,"Laie, Hawaii / Cannon Activities Center",Neutral,W 87-66,Win
+"Sat., Nov. 25",Basketball,Women,2023-2024,2023,LMU,"Provo, Utah / Marriott Center",Home,W 74-58,Win
+"Tue., Nov. 28",Basketball,Women,2023-2024,2023,Wyoming,"Laramie, Wyoming / Arena-Auditorium",Away,L 74-86,Loss
+"Sat., Dec. 2",Basketball,Women,2023-2024,2023,No. 12 Utah,"Salt Lake City, Utah / John M. Huntsman Center",Away,L 68-87,Loss
+"Tue., Dec. 5",Basketball,Women,2023-2024,2023,Utah State,"Provo, Utah / Marriott Center",Home,W 72-66,Win
+"Sat., Dec. 9",Basketball,Women,2023-2024,2023,Idaho State,"Provo, Utah / Marriott Center",Home,W 79-76,Win
+"Wed., Dec. 20",Basketball,Women,2023-2024,2023,Missouri State,"Springfield, MO / Great Southern Bank Arena",Away,L 55-56,Loss
+"Thu., Dec. 21",Basketball,Women,2023-2024,2023,Nevada,"Springfield, MO / Great Southern Bank Arena",Neutral,W 72-59,Win
+"Sat., Dec. 30",Basketball,Women,2023-2024,2023,No. 23 TCU,"Fort Worth, Texas / Schollmaier Arena",Away,L 67-81,Loss
+"Wed., Jan. 3",Basketball,Women,2023-2024,2023,Oklahoma,"Provo, Utah / Marriott Center",Home,L 63-75,Loss
+"Sat., Jan. 6",Basketball,Women,2023-2024,2023,Iowa State,"Provo, Utah / Marriott Center",Home,L 75-80,Loss
+"Wed., Jan. 10",Basketball,Women,2023-2024,2023,Houston,"Houston, Texas / Fertitta Center",Away,L 69-79,Loss
+"Sat., Jan. 13",Basketball,Women,2023-2024,2023,Cincinnati,"Provo, Utah / Marriott Center",Home,W 68-58,Win
+"Wed., Jan. 17",Basketball,Women,2023-2024,2023,Oklahoma State,"Stillwater, Oklahoma / Gallagher-Iba Arena",Away,L 82-50,Loss
+"Sat., Jan. 20",Basketball,Women,2023-2024,2023,Texas Tech,"Provo, Utah / Marriott Center",Home,W 60-48,Win
+"Sat., Jan. 27",Basketball,Women,2023-2024,2023,No. 4 Kansas State,"Manhattan, Kansas / Bramlage Coliseum",Away,L 65-67,Loss
+"Wed., Jan. 31",Basketball,Women,2023-2024,2023,Kansas,"Lawrence, Kansas / Allen Fieldhouse",Away,L 53-67,Loss
+"Sat., Feb. 3",Basketball,Women,2023-2024,2023,No. 23 West Virginia,"Provo, Utah / Marriott Center",Home,L 69-76,Loss
+"Wed., Feb. 7",Basketball,Women,2023-2024,2023,No. 18 Baylor,"Provo, Utah / Marriott Center",Home,W 78-66,Win
+"Sat., Feb. 10",Basketball,Women,2023-2024,2023,Cincinnati,"Cincinnati, Ohio / Fifth Third Arena",Away,W 69-57,Win
+"Tue., Feb. 13",Basketball,Women,2023-2024,2023,UCF,"Orlando, Florida / Addition Financial Arena",Away,W 64-60,Win
+"Sat., Feb. 17",Basketball,Women,2023-2024,2023,Kansas,"Provo, Utah / Marriott Center",Home,L 62-70,Loss
+"Wed., Feb. 21",Basketball,Women,2023-2024,2023,TCU,"Provo, Utah / Marriott Center",Home,L 58-68,Loss
+"Sat., Feb. 24",Basketball,Women,2023-2024,2023,Iowa State,"Ames, Iowa / Hilton Coliseum",Away,L 49-74,Loss
+"Wed., Feb. 28",Basketball,Women,2023-2024,2023,Houston,"Provo, Utah / Marriott Center",Home,W 64-54,Win
+"Sat., Mar. 2",Basketball,Women,2023-2024,2023,Texas,"Austin, Texas / Moody Arena",Away,L 46-71,Loss
+"Fri., Mar. 8",Basketball,Women,2023-2024,2023,Kansas,"Kansas City, Missouri / T-Mobile Center",Neutral,L 53-77,Loss
+"Thu., Mar. 21",Basketball,Women,2023-2024,2023,Santa Clara,"Santa Clara, California / Leavey Center",Away,L 59-60,Loss
+"Wed., Nov. 6",Basketball,Women,2024-2025,2024,Idaho,"Provo, Utah / Marriott Center",Home,W 67-62,Win
+"Sat., Nov. 9",Basketball,Women,2024-2025,2024,Wyoming,"Provo, Utah / Marriott Center",Home,W 76-63,Win
+"Wed., Nov. 13",Basketball,Women,2024-2025,2024,Colorado State,"Provo, Utah / Marriott Center",Home,W 69-55,Win
+"Sat., Nov. 16",Basketball,Women,2024-2025,2024,Idaho State,"Pocatello, Idaho / Reed Gym",Away,W 77-68,Win
+"Tue., Nov. 19",Basketball,Women,2024-2025,2024,McNeese,"Provo, Utah / Marriott Center",Home,W 85-64,Win
+"Sat., Nov. 23",Basketball,Women,2024-2025,2024,Northern Colorado,"Provo, Utah / Marriott Center",Home,L 60-67,Loss
+"Thu., Nov. 28",Basketball,Women,2024-2025,2024,Rice,"Cancún, Mexico / Hard Rock Hotel Riviera Maya",Neutral,W 63-51,Win
+"Fri., Nov. 29",Basketball,Women,2024-2025,2024,No. 22 Iowa,"Cancún, Mexico / Hard Rock Hotel Riviera Maya",Neutral,L 48-68,Loss
+"Thu., Dec. 5",Basketball,Women,2024-2025,2024,UTEP,"El Paso, Texas / Don Haskins Center",Away,W 81-68,Win
+"Tue., Dec. 10",Basketball,Women,2024-2025,2024,Utah Valley,"Provo, Utah / Marriott Center",Home,W 76-36,Win
+"Fri., Dec. 13",Basketball,Women,2024-2025,2024,Washington State,"Pullman, Washington / Beasley Coliseum",Away,W 72-57,Win
+"Sat., Dec. 21",Basketball,Women,2024-2025,2024,Arizona,"Provo, Utah / Marriott Center",Home,L 53-57,Loss
+"Wed., Jan. 1",Basketball,Women,2024-2025,2024,Cincinnati,"Cincinnati, Ohio / Fifth Third Arena",Away,L 72-63,Loss
+"Sat., Jan. 4",Basketball,Women,2024-2025,2024,No. 18 West Virginia,"Morgantown, West Virginia / WVU Coliseum",Away,L 53-66,Loss
+"Wed., Jan. 8",Basketball,Women,2024-2025,2024,Houston,"Provo, Utah / Marriott Center",Home,W 89-75,Win
+"Sat., Jan. 11",Basketball,Women,2024-2025,2024,No. 12 Kansas State,"Provo, Utah / Marriott Center",Home,L 65-92,Loss
+"Sat., Jan. 18",Basketball,Women,2024-2025,2024,Texas Tech,"Lubbock, Texas / United Supermarkets Arena",Away,L 65-70,Loss
+"Wed., Jan. 22",Basketball,Women,2024-2025,2024,Iowa State,"Ames, Iowa / Hilton Coliseum",Away,L 59-82,Loss
+"Sat., Jan. 25",Basketball,Women,2024-2025,2024,Utah,"Provo, Utah / Marriott Center",Home,L 76-81,Loss
+"Wed., Jan. 29",Basketball,Women,2024-2025,2024,Colorado,"Provo, Utah / Marriott Center",Home,L 66-67,Loss
+"Sat., Feb. 1",Basketball,Women,2024-2025,2024,Arizona State,"Tempe, Arizona / Desert Financial Arena",Away,W 77-67,Win
+"Wed., Feb. 5",Basketball,Women,2024-2025,2024,UCF,"Provo, Utah / Marriott Center",Home,W 73-67,Win
+"Sat., Feb. 8",Basketball,Women,2024-2025,2024,Baylor,"Waco, Texas / Foster Pavilion",Away,L 71-83,Loss
+"Tue., Feb. 11",Basketball,Women,2024-2025,2024,No. 11 TCU,"Fort Worth, Texas / Schollmaier Arena",Away,L 47-79,Loss
+"Sat., Feb. 15",Basketball,Women,2024-2025,2024,No. 20 Oklahoma State,"Provo, Utah / Marriott Center",Home,W 68-64,Win
+"Wed., Feb. 19",Basketball,Women,2024-2025,2024,Arizona State,"Provo, Utah / Marriott Center",Home,L 73-85,Loss
+"Tue., Feb. 25",Basketball,Women,2024-2025,2024,Utah,"Salt Lake City, Utah / Jon M. Huntsman Center",Away,L 73-76,Loss
+"Wed., Mar. 5",Basketball,Women,2024-2025,2024,13-Seed UCF,"Kansas City, Missouri / T-Mobile Center",Neutral,L 69-81,Loss
+"Wed., Nov. 5",Basketball,Women,2025-2026,2025,Coastal Carolina,"Provo, Utah / Marriott Center",Home,W 91-57,Win
+"Sat., Nov. 8",Basketball,Women,2025-2026,2025,San Jose State,"Provo, Utah / Marriott Center",Home,W 70-51,Win
+"Thu., Nov. 13",Basketball,Women,2025-2026,2025,Omaha,"Provo, Utah / Marriott Center",Home,W 104-47,Win
+"Sat., Nov. 15",Basketball,Women,2025-2026,2025,Fresno State,"Provo, Utah / Marriott Center",Home,W 63-43,Win
+"Wed., Nov. 19",Basketball,Women,2025-2026,2025,Montana,"Missoula, Montana / Dahlberg Arena",Away,W 70-69,Win
+"Sat., Nov. 22",Basketball,Women,2025-2026,2025,Weber State,"Provo, Utah / Marriott Center",Home,W 79-62,Win
+"Thu., Nov. 27",Basketball,Women,2025-2026,2025,Virginia Tech,"St. Thomas, U.S. Virgin Islands / UVI Arena",Neutral,W 64-60,Win
+"Sat., Nov. 29",Basketball,Women,2025-2026,2025,No. 17 Vanderbilt,"St. Thomas, U.S. Virgin Islands / UVI Arena",Neutral,L 71-84,Loss
+"Wed., Dec. 3",Basketball,Women,2025-2026,2025,Washington State,"Salt Lake City, Utah / Delta Center",Neutral,W 56-54,Win
+"Sat., Dec. 6",Basketball,Women,2025-2026,2025,Portland,"Portland, Oregon / Chiles Center",Away,W 87-53,Win
+"Thu., Dec. 11",Basketball,Women,2025-2026,2025,Idaho State,"Provo, Utah / Marriott Center",Home,W 68-59,Win
+"Sat., Dec. 13",Basketball,Women,2025-2026,2025,UTEP,"Provo, Utah / Marriott Center",Home,W 81-46,Win
+"Sat., Dec. 20",Basketball,Women,2025-2026,2025,UCF,"Orlando, Florida / Addition Financial Arena",Away,W 71-50,Win
+"Wed., Dec. 31",Basketball,Women,2025-2026,2025,No. 8 TCU,"Provo, Utah / Marriott Center",Home,L 48-72,Loss
+"Sat., Jan. 3",Basketball,Women,2025-2026,2025,Arizona State,"Provo, Utah / Marriott Center",Home,W 71-62,Win
+"Tue., Jan. 6",Basketball,Women,2025-2026,2025,Arizona,"Tucson, Arizona / McKale Center",Away,L 72-75,Loss
+"Sat., Jan. 10",Basketball,Women,2025-2026,2025,Houston,"Houston, Texas / Fertitta Center",Away,W 79-62,Win
+"Sat., Jan. 17",Basketball,Women,2025-2026,2025,No. 18 Baylor,"Provo, Utah / Marriott Center",Home,L 58-69,Loss
+"Wed., Jan. 21",Basketball,Women,2025-2026,2025,No. 19 Texas Tech,"Provo, Utah / Marriott Center",Home,W 73-61,Win
+"Sat., Jan. 24",Basketball,Women,2025-2026,2025,No. 22 West Virginia,"Provo, Utah / Marriott Center",Home,L 77-91,Loss
+"Wed., Jan. 28",Basketball,Women,2025-2026,2025,Oklahoma State,"Stillwater, Oklahoma / Gallagher-Iba Arena",Away,L 51-67,Loss
+"Sat., Jan. 31",Basketball,Women,2025-2026,2025,Utah,"Provo, Utah / Marriott Center",Home,W 77-65,Win
+"Wed., Feb. 4",Basketball,Women,2025-2026,2025,Kansas,"Lawrence, Kansas / Allen Fieldhouse",Away,L 60-81,Loss
+"Sat., Feb. 7",Basketball,Women,2025-2026,2025,Kansas State,"Manhattan, Kansas / Bramlage Coliseum",Away,L 52-77,Loss
+"Tue., Feb. 10",Basketball,Women,2025-2026,2025,Iowa State,"Provo, Utah / Marriott Center",Home,W 83-69,Win
+"Sat., Feb. 14",Basketball,Women,2025-2026,2025,Colorado,"Boulder, Colorado / CU Events Center",Away,L 46-76,Loss
+"Tue., Feb. 17",Basketball,Women,2025-2026,2025,Cincinnati,"Provo, Utah / Marriott Center",Home,L 67-76,Loss
+"Sat., Feb. 21",Basketball,Women,2025-2026,2025,Utah,"Salt Lake City, Utah / Jon M. Huntsman Center",Away,W 86-74,Win
+"Wed., Feb. 25",Basketball,Women,2025-2026,2025,Arizona State,"Tempe, Arizona / Desert Financial Arena",Away,W 66-61,Win
+"Sat., Feb. 28",Basketball,Women,2025-2026,2025,Colorado,"Provo, Utah / Marriott Center",Home,W 75-62,Win
+"Wed., Mar. 4",Basketball,Women,2025-2026,2025,16-Seed Houston,"Kansas City, Missouri / T-Mobile Center",Neutral,W 76-66,Win
+"Thu., Mar. 5",Basketball,Women,2025-2026,2025,8-Seed Utah,"Kansas City, Missouri / T-Mobile Center",Neutral,W 70-52,Win
+"Fri., Mar. 6",Basketball,Women,2025-2026,2025,1-Seed TCU,"Kansas City, Missouri / T-Mobile Center",Neutral,L 46-63,Loss
+"Thu., Mar. 19",Basketball,Women,2025-2026,2025,Alabama A&M University,"Provo, Utah / Marriott Center",Home,W 72-47,Win
+"Mon., Mar. 23",Basketball,Women,2025-2026,2025,4-Seed Missouri,"Provo, Utah / Marriott Center",Home,W 93-75,Win
+"Thu., Mar. 26",Basketball,Women,2025-2026,2025,2-Seed Stanford,"Provo, Utah / Marriott Center",Home,W 76-61,Win
+"Mon., Mar. 30",Basketball,Women,2025-2026,2025,2-Seed Kansas,"Wichita, Kansas / Charles Koch Arena",Neutral,W 70-67,Win
+"Wed., Apr. 1",Basketball,Women,2025-2026,2025,4-Seed Columbia,"Wichita, Kansas / Charles Koch Arena",Neutral,L 64-81,Loss
+"Sat., Jan. 8",Volleyball,Men,2022,2022,Penn State,"Rec Hall, University Park, Pennsylvania",Away,L 0-3,Loss
+"Fri., Jan. 21",Volleyball,Men,2022,2022,"University of California, Irvine","Smith Fieldhouse, Provo, Utah",Home,W 3-2,Win
+"Sat., Jan. 22",Volleyball,Men,2022,2022,"University of California, Irvine","Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Jan. 27",Volleyball,Men,2022,2022,Mount Olive,"Smith Fieldhouse, Provo, Utah",Home,W 3-2,Win
+"Sat., Jan. 29",Volleyball,Men,2022,2022,Mount Olive,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Fri., Feb. 4",Volleyball,Men,2022,2022,Ball State,"Smith Fieldhouse, Provo, Utah",Home,W 3-2,Win
+"Sat., Feb. 5",Volleyball,Men,2022,2022,Ball State,"Smith Fieldhouse, Provo, Utah",Home,L 1-3,Loss
+"Fri., Feb. 11",Volleyball,Men,2022,2022,UCSD,"Smith Fieldhouse, Provo, Utah",Home,L 2-3,Loss
+"Sat., Feb. 12",Volleyball,Men,2022,2022,UCSD,"Smith Fieldhouse, Provo, Utah",Home,L 2-3,Loss
+"Fri., Feb. 18",Volleyball,Men,2022,2022,UC Santa Barbara,"Robertson Gymnasium, Santa Barbara, California",Away,L 0-3,Loss
+"Sat., Feb. 19",Volleyball,Men,2022,2022,UC Santa Barbara,"Robertson Gymnasium, Santa Barbara, California",Away,L 1-3,Loss
+"Fri., Feb. 25",Volleyball,Men,2022,2022,Grand Canyon University,"Smith Fieldhouse, Provo, Utah",Home,L 1-3,Loss
+"Sat., Feb. 26",Volleyball,Men,2022,2022,Grand Canyon University,"Smith Fieldhouse, Provo, Utah",Home,L 2-3,Loss
+"Fri., Mar. 4",Volleyball,Men,2022,2022,USC,"Galen Center, Los Angeles, California",Away,L 1-3,Loss
+"Sat., Mar. 5",Volleyball,Men,2022,2022,USC,"Galen Center, Los Angeles, California",Away,L 0-3,Loss
+"Fri., Mar. 11",Volleyball,Men,2022,2022,Concordia Irvine,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Sat., Mar. 12",Volleyball,Men,2022,2022,Concordia Irvine,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Fri., Mar. 25",Volleyball,Men,2022,2022,Pepperdine,"Firestone Fieldhouse, Malibu, California",Away,W 3-2,Win
+"Sat., Mar. 26",Volleyball,Men,2022,2022,Pepperdine,"Firestone Fieldhouse, Malibu, California",Away,L 0-3,Loss
+"Fri., Apr. 8",Volleyball,Men,2022,2022,Stanford,"Maples Pavilion, Stanford, California",Away,L 0-3,Loss
+"Sat., Apr. 9",Volleyball,Men,2022,2022,Stanford,"Maples Pavilion, Stanford, California",Away,L 2-3,Loss
+"Fri., Apr. 15",Volleyball,Men,2022,2022,UCLA,"Smith Fieldhouse, Provo, Utah",Home,L 1-3,Loss
+"Sat., Apr. 16",Volleyball,Men,2022,2022,UCLA,"Smith Fieldhouse, Provo, Utah",Home,L 2-3,Loss
+"Wed., Apr. 20",Volleyball,Men,2022,2022,Pepperdine,"Pauley Pavilion, Los Angeles, California",Neutral,L 2-3,Loss
+"Sat., Jan. 7",Volleyball,Men,2023,2023,Lewis University,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Fri., Jan. 20",Volleyball,Men,2023,2023,FDU,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Sat., Jan. 21",Volleyball,Men,2023,2023,FDU,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Wed., Jan. 25",Volleyball,Men,2023,2023,UC Irvine,"Bren Events Center, Irvine, California",Away,L 0-3,Loss
+"Fri., Jan. 27",Volleyball,Men,2023,2023,UC Irvine,"Bren Events Center, Irvine, California",Away,W 3-2,Win
+"Thu., Feb. 2",Volleyball,Men,2023,2023,Ball State,"Worthen Arena, Muncie, Indiana",Away,W 3-1,Win
+"Sat., Feb. 4",Volleyball,Men,2023,2023,Ball State,"Worthen Arena, Muncie, Indiana",Away,L 1-3,Loss
+"Fri., Feb. 10",Volleyball,Men,2023,2023,UC Santa Barbara,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Sat., Feb. 11",Volleyball,Men,2023,2023,UC Santa Barbara,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Fri., Feb. 17",Volleyball,Men,2023,2023,UCLA,"Pauley Pavilion, Los Angeles, California",Away,L 0-3,Loss
+"Sat., Feb. 18",Volleyball,Men,2023,2023,UCLA,"John Wooden Center, West Los Angeles, California",Away,L 0-3,Loss
+"Fri., Feb. 24",Volleyball,Men,2023,2023,Concordia Irvine,"CU Arena, Irvine, California",Away,W 3-0,Win
+"Sat., Feb. 25",Volleyball,Men,2023,2023,Concordia Irvine,"CU Arena, Irvine, California",Away,W 3-2,Win
+"Fri., Mar. 3",Volleyball,Men,2023,2023,Grand Canyon University,"GCU Arena, Phoenix, Arizona",Away,L 0-3,Loss
+"Sat., Mar. 4",Volleyball,Men,2023,2023,Grand Canyon University,"GCU Arena, Phoenix, Arizona",Away,L 2-3,Loss
+"Fri., Mar. 10",Volleyball,Men,2023,2023,Ohio State,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Sat., Mar. 11",Volleyball,Men,2023,2023,Ohio State,"Smith Fieldhouse, Provo, Utah",Home,W 3-2,Win
+"Fri., Mar. 24",Volleyball,Men,2023,2023,Pepperdine,"Smith Fieldhouse, Provo, Utah",Home,W 3-2,Win
+"Sat., Mar. 25",Volleyball,Men,2023,2023,Pepperdine,"Smith Fieldhouse, Provo, Utah",Home,W 3-2,Win
+"Thu., Mar. 30",Volleyball,Men,2023,2023,USC,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Fri., Mar. 31",Volleyball,Men,2023,2023,USC,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Fri., Apr. 14",Volleyball,Men,2023,2023,Stanford,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Sat., Apr. 15",Volleyball,Men,2023,2023,Stanford,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Wed., Apr. 19",Volleyball,Men,2023,2023,Concordia Irvine,"Maples Pavilion, Stanford, California",Neutral,W 3-1,Win
+"Thu., Apr. 20",Volleyball,Men,2023,2023,Stanford,"Maples Pavilion, Stanford, California",Away,L 2-3,Loss
+"Sat., Jan. 6",Volleyball,Men,2024,2024,No. 11 Ball State University,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Thu., Jan. 11",Volleyball,Men,2024,2024,No. 10 Loyola University Chicago,"Chicago, IL / Gentile Arena",Away,W 3-2,Win
+"Sat., Jan. 13",Volleyball,Men,2024,2024,No. 15 Lewis University,"Romeoville, IL / Neil Carey Arena",Away,L 2-3,Loss
+"Fri., Jan. 19",Volleyball,Men,2024,2024,No. 15 UC Santa Barbara,"Santa Barbara, CA / Robertson Gymnasium",Away,W 3-1,Win
+"Sat., Jan. 20",Volleyball,Men,2024,2024,No. 15 UC Santa Barbara,"Santa Barbara, CA / Robertson Gymnasium",Away,W 3-0,Win
+"Mon., Jan. 22",Volleyball,Men,2024,2024,No. 14 Princeton,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Tue., Jan. 23",Volleyball,Men,2024,2024,No. 14 Princeton,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Fri., Jan. 26",Volleyball,Men,2024,2024,No. 7 UC Irvine,"Provo, Utah / Smith Fieldhouse",Home,L 1-3,Loss
+"Sat., Jan. 27",Volleyball,Men,2024,2024,No. 7 UC Irvine,"Provo, Utah / Smith Fieldhouse",Home,L 2-3,Loss
+"Thu., Feb. 8",Volleyball,Men,2024,2024,Long Island University,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Sat., Feb. 10",Volleyball,Men,2024,2024,Long Island University,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Fri., Feb. 16",Volleyball,Men,2024,2024,No. 2 Grand Canyon University,"Provo, Utah / Smith Fieldhouse",Home,L 0-3,Loss
+"Sat., Feb. 17",Volleyball,Men,2024,2024,No. 2 Grand Canyon University,"Provo, Utah / Smith Fieldhouse",Home,L 0-3,Loss
+"Fri., Feb. 23",Volleyball,Men,2024,2024,No. 4 UCLA,"Provo, Utah / Smith Fieldhouse",Home,W 3-2,Win
+"Sat., Feb. 24",Volleyball,Men,2024,2024,No. 4 UCLA,"Provo, Utah / Smith Fieldhouse",Home,L 2-3,Loss
+"Fri., Mar. 8",Volleyball,Men,2024,2024,No. 7 Stanford,"Stanford, California / Maples Pavilion",Away,W 3-2,Win
+"Sat., Mar. 9",Volleyball,Men,2024,2024,No. 7 Stanford,"Stanford, California / Maples Pavilion",Away,L 0-3,Loss
+"Fri., Mar. 22",Volleyball,Men,2024,2024,No. 8 Pepperdine,"Malibu, California / Firestone Fieldhouse",Away,W 3-2,Win
+"Sat., Mar. 23",Volleyball,Men,2024,2024,No. 8 Pepperdine,"Malibu, California / Firestone Fieldhouse",Away,W 3-2,Win
+"Fri., Mar. 29",Volleyball,Men,2024,2024,Concordia University Irvine,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Sat., Mar. 30",Volleyball,Men,2024,2024,Concordia University Irvine,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Fri., Apr. 5",Volleyball,Men,2024,2024,No. 13 USC,"Los Angeles, California / Galen Center",Away,W 3-1,Win
+"Sat., Apr. 6",Volleyball,Men,2024,2024,No. 13 USC,"Los Angeles, California / Galen Center",Away,L 2-3,Loss
+"Fri., Aug. 26",Volleyball,Women,2022,2022,Rider,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Fri., Aug. 26",Volleyball,Women,2022,2022,Duke,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Sat., Aug. 27",Volleyball,Women,2022,2022,Washington State,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Sep. 1",Volleyball,Women,2022,2022,Utah State,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Fri., Sep. 2",Volleyball,Women,2022,2022,Cincinnati,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Sat., Sep. 3",Volleyball,Women,2022,2022,No. 10 Pitt,"Smith Fieldhouse, Provo, Utah",Home,L 1-3,Loss
+"Thu., Sep. 8",Volleyball,Women,2022,2022,No. 5 Georgia Tech,"O'Keefe Gymnasium, N.W. Atlanta, Georgia",Away,L 0-3,Loss
+"Fri., Sep. 9",Volleyball,Women,2022,2022,No. 8 Ohio State,"O'Keefe Gymnasium, N.W. Atlanta, Georgia",Neutral,L 0-3,Loss
+"Thu., Sep. 15",Volleyball,Women,2022,2022,Utah,"Huntsman Center, Salt Lake City, Utah",Away,W 3-1,Win
+"Sat., Sep. 17",Volleyball,Women,2022,2022,Utah Valley,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Sep. 22",Volleyball,Women,2022,2022,Loyola Marymount,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Sat., Sep. 24",Volleyball,Women,2022,2022,No. 17 Pepperdine,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Thu., Sep. 29",Volleyball,Women,2022,2022,Portland,"Chiles Center, Portland, Oregon",Away,W 3-0,Win
+"Sat., Oct. 1",Volleyball,Women,2022,2022,Gonzaga,"Charlotte Y. Martin Centre, Spokane, Washington",Away,W 3-1,Win
+"Thu., Oct. 6",Volleyball,Women,2022,2022,Santa Clara,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Sat., Oct. 8",Volleyball,Women,2022,2022,San Francisco,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Oct. 13",Volleyball,Women,2022,2022,Saint Mary's,"University Credit Union Pavilion, Moraga, California",Away,W 3-0,Win
+"Sat., Oct. 15",Volleyball,Women,2022,2022,Pacific,"Alex G. Spanos Center, Stockton, California",Away,L 2-3,Loss
+"Fri., Oct. 21",Volleyball,Women,2022,2022,No. 4 San Diego,"Jenny Craig Pavilion, San Diego, California",Away,L 0-3,Loss
+"Thu., Oct. 27",Volleyball,Women,2022,2022,Gonzaga,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Sat., Oct. 29",Volleyball,Women,2022,2022,Portland,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Nov. 3",Volleyball,Women,2022,2022,San Francisco,"War Memorial Gym, San Francisco, California",Away,W 3-1,Win
+"Sat., Nov. 5",Volleyball,Women,2022,2022,Santa Clara,"Leavey Event Center, Santa Clara, California",Away,W 3-0,Win
+"Thu., Nov. 10",Volleyball,Women,2022,2022,Pacific,"Smith Fieldhouse, Provo, Utah",Home,Pacific Forfeit,Other
+"Sat., Nov. 12",Volleyball,Women,2022,2022,Saint Mary's,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Nov. 17",Volleyball,Women,2022,2022,Pepperdine,"Firestone Fieldhouse, Malibu, California",Away,W 3-0,Win
+"Sat., Nov. 19",Volleyball,Women,2022,2022,Loyola Marymount,"Gersten Pavilion, Los Angeles, California",Away,W 3-1,Win
+"Tue., Nov. 22",Volleyball,Women,2022,2022,No. 2 San Diego,"Smith Fieldhouse, Provo, Utah",Home,L 1-3,Loss
+"Fri., Dec. 2",Volleyball,Women,2022,2022,James Madison,"Petersen Events Center, Pittsburgh, Pennsylvania",Neutral,W 3-0,Win
+"Sat., Dec. 3",Volleyball,Women,2022,2022,No. 2 seed Pitt,"Petersen Events Center, Pittsburgh, Pennsylvania",Away,L 0-3,Loss
+"Fri., Aug. 25",Volleyball,Women,2023,2023,No. 5 Pitt,"Dahlberg Arena, Missoula, Montana",Neutral,W 3-1,Win
+"Sat., Aug. 26",Volleyball,Women,2023,2023,UTRGV,"Dahlberg Arena, Missoula, Montana",Neutral,W 3-1,Win
+"Sat., Aug. 26",Volleyball,Women,2023,2023,Montana,"Dahlberg Arena, Missoula, Montana",Away,W 3-1,Win
+"Wed., Aug. 30",Volleyball,Women,2023,2023,Loyola Marymount,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Aug. 31",Volleyball,Women,2023,2023,McNeese,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Sat., Sep. 2",Volleyball,Women,2023,2023,UC Davis,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Sep. 7",Volleyball,Women,2023,2023,Towson,"Bohler Gym, Pullman, Washington",Neutral,W 3-1,Win
+"Thu., Sep. 7",Volleyball,Women,2023,2023,UC Irvine,"Bohler Gym, Pullman, Washington",Neutral,W 3-0,Win
+"Fri., Sep. 8",Volleyball,Women,2023,2023,No. 13 Washington State,"Bohler Gym, Pullman, Washington",Away,L 3-1,Loss
+"Wed., Sep. 13",Volleyball,Women,2023,2023,Utah,"Smith Fieldhouse, Provo, Utah",Home,W 3-1,Win
+"Fri., Sep. 15",Volleyball,Women,2023,2023,Utah Valley,"Lockhart Arena, Orem, Utah",Away,W 3-0,Win
+"Sat., Sep. 16",Volleyball,Women,2023,2023,Utah State,"Wayne Estes Center, Logan, Utah",Away,W 3-0,Win
+"Wed., Sep. 20",Volleyball,Women,2023,2023,No. 20 Houston,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Sat., Sep. 23",Volleyball,Women,2023,2023,No. 18 Baylor,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Sep. 28",Volleyball,Women,2023,2023,No. 10 Texas,"Gregory Gymnasium, Austin, Texas",Away,L 1-3,Loss
+"Fri., Sep. 29",Volleyball,Women,2023,2023,No. 10 Texas,"Gregory Gymnasium, Austin, Texas",Away,L 1-3,Loss
+"Sat., Oct. 7",Volleyball,Women,2023,2023,Oklahoma,"McCasland Field House, Norman, Oklahoma",Away,W 3-0,Win
+"Fri., Oct. 13",Volleyball,Women,2023,2023,Texas Tech,"Smith Fieldhouse, Provo, Utah",Home,W 3-2,Win
+"Sat., Oct. 14",Volleyball,Women,2023,2023,Texas Tech,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Oct. 19",Volleyball,Women,2023,2023,Iowa State,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Fri., Oct. 20",Volleyball,Women,2023,2023,Iowa State,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Oct. 26",Volleyball,Women,2023,2023,Kansas State,"Morgan Family Arena, Manhattan, Kansas",Away,L 0-3,Loss
+"Fri., Oct. 27",Volleyball,Women,2023,2023,Kansas State,"Morgan Family Arena, Manhattan, Kansas",Away,L 0-3,Loss
+"Fri., Nov. 3",Volleyball,Women,2023,2023,Cincinnati,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Sat., Nov. 4",Volleyball,Women,2023,2023,Cincinnati,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Thu., Nov. 9",Volleyball,Women,2023,2023,UCF,"The Venue, Orlando, Florida",Away,W 3-0,Win
+"Fri., Nov. 10",Volleyball,Women,2023,2023,UCF,"The Venue, Orlando, Florida",Away,W 3-0,Win
+"Fri., Nov. 17",Volleyball,Women,2023,2023,No. 17 Kansas,"Smith Fieldhouse, Provo, Utah",Home,L 1-3,Loss
+"Wed., Nov. 22",Volleyball,Women,2023,2023,West Virginia,"WVU Coliseum, Morgantown, West Virginia",Away,W 3-0,Win
+"Sat., Nov. 25",Volleyball,Women,2023,2023,TCU,"Schollmaier Arena, Fort Worth, Texas",Away,W 3-0,Win
+"Fri., Dec. 1",Volleyball,Women,2023,2023,Weber State,"Smith Fieldhouse, Provo, Utah",Home,W 3-0,Win
+"Sat., Dec. 2",Volleyball,Women,2023,2023,No. 5-seed Arizona State,"Smith Fieldhouse, Provo, Utah",Home,L 0-3,Loss
+"Fri., Aug. 29",Volleyball,Women,2025,2025,FDU,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Fri., Aug. 29",Volleyball,Women,2025,2025,Central Michigan,"Provo, Utah / Smith Fieldhouse",Home,W 3-1,Win
+"Sat., Aug. 30",Volleyball,Women,2025,2025,High Point,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Thu., Sep. 4",Volleyball,Women,2025,2025,Northern Colorado,"Provo, Utah / Smith Fieldhouse",Home,W 3-2,Win
+"Fri., Sep. 5",Volleyball,Women,2025,2025,Wichita State,"Provo, Utah / Smith Fieldhouse",Home,W 3-1,Win
+"Sat., Sep. 6",Volleyball,Women,2025,2025,Incarnate Word,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Thu., Sep. 11",Volleyball,Women,2025,2025,No. 16 USC,"Los Angeles, California / Gersten Pavilion",Neutral,W 3-0,Win
+"Fri., Sep. 12",Volleyball,Women,2025,2025,LMU,"Los Angeles, California / Gersten Pavilion",Away,W 3-0,Win
+"Sat., Sep. 13",Volleyball,Women,2025,2025,Western Michigan,"Los Angeles, California / Gersten Pavilion",Neutral,W 3-0,Win
+"Tue., Sep. 16",Volleyball,Women,2025,2025,Weber State,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Thu., Sep. 18",Volleyball,Women,2025,2025,Utah State,"Logan, Utah / Dee Glen Smith Spectrum",Away,W 3-0,Win
+"Sat., Sep. 20",Volleyball,Women,2025,2025,Utah Valley,"Orem, Utah / UCCU Center",Away,W 3-1,Win
+"Thu., Sep. 25",Volleyball,Women,2025,2025,Colorado,"Provo, Utah / Smith Fieldhouse",Home,L 1-3,Loss
+"Sat., Sep. 27",Volleyball,Women,2025,2025,Iowa State,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Wed., Oct. 1",Volleyball,Women,2025,2025,Cincinnati,"Cincinnati, Ohio / Fifth Third Arena",Away,W 3-1,Win
+"Fri., Oct. 3",Volleyball,Women,2025,2025,West Virginia,"Morgantown, West Virginia / Hope Coliseum",Away,L 2-3,Loss
+"Sat., Oct. 11",Volleyball,Women,2025,2025,Houston,"Provo, Utah / Smith Fieldhouse",Home,W 3-1,Win
+"Thu., Oct. 16",Volleyball,Women,2025,2025,No. 7 Arizona State,"Provo, Utah / Smith Fieldhouse",Home,L 2-3,Loss
+"Sat., Oct. 18",Volleyball,Women,2025,2025,Texas Tech,"Lubbock, Texas / United Supermarkets Arena",Away,W 3-0,Win
+"Thu., Oct. 23",Volleyball,Women,2025,2025,No. 19 Baylor,"Waco, Texas / Ferrell Center",Away,L 2-3,Loss
+"Sat., Oct. 25",Volleyball,Women,2025,2025,No. 10 TCU,"Fort Worth, Texas / Schollmaier Arena",Away,W 3-1,Win
+"Wed., Oct. 29",Volleyball,Women,2025,2025,UCF,"Provo, Utah / Smith Fieldhouse",Home,L 1-3,Loss
+"Fri., Oct. 31",Volleyball,Women,2025,2025,Kansas State,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Wed., Nov. 5",Volleyball,Women,2025,2025,Arizona,"Tucson, Arizona / McKale Center",Away,L 1-3,Loss
+"Fri., Nov. 7",Volleyball,Women,2025,2025,No. 8 Arizona State,"Tempe, Arizona / Desert Financial Arena",Away,L 1-3,Loss
+"Fri., Nov. 14",Volleyball,Women,2025,2025,Utah,"Salt Lake City, Utah / Huntsman Center",Away,L 2-3,Loss
+"Wed., Nov. 19",Volleyball,Women,2025,2025,Arizona,"Provo, Utah / Smith Fieldhouse",Home,W 3-1,Win
+"Fri., Nov. 21",Volleyball,Women,2025,2025,No. 13 Kansas,"Provo, Utah / Smith Fieldhouse",Home,W 3-0,Win
+"Wed., Nov. 26",Volleyball,Women,2025,2025,Utah,"Provo, Utah / Smith Fieldhouse",Home,W 3-2,Win
+"Sat., Nov. 29",Volleyball,Women,2025,2025,No. 23 Colorado,"Boulder, Colorado / CU Events Center",Away,W 3-1,Win
+"Thu., Dec. 4",Volleyball,Women,2025,2025,Cal Poly,"Los Angeles, California / Galen Center",Neutral,L 2-3,Loss
+"Sat., Nov. 12",Basketball,Women,2022-2023,2022,Montana State University-,"Marriott Center, Provo, Utah",Home,L 60-69,Loss
+"Tue., Nov. 15",Basketball,Women,2022-2023,2022,Washington State,"Cannon Event Center, Laie, Hawaii",Home,W 65-,Win
+"Sat., Nov. 19",Basketball,Women,2022-2023,2022,Carroll College (Montana),"Marriott Center, Provo, Utah",Home,W 71-,Win
+"Sat., Nov. 26",Basketball,Women,2022-2023,2022,Utah State,"Dee Glen Smith Spectrum, Logan, Utah",Away,W 64,Win
+"Sat., Dec. 10",Basketball,Women,2022-2023,2022,No. 23 Gonzaga,,Away,L 58-67,Loss
+"Mon., Dec. 19",Basketball,Women,2022-2023,2022,San Francisco,"Marriott Center, Provo, Utah",Home,W 78-,Win
+"Sat., Jan. 21",Basketball,Women,2022-2023,2022,Saint Mary's,,Away,W 74-,Win
+"Sat., Jan. 28",Basketball,Women,2022-2023,2022,Pacific,"Alex G. Spanos Center, Stockton, California",Away,L 66-79,Loss
+"Sat., Feb. 4",Basketball,Women,2022-2023,2022,Santa Clara,"Leavey Center, Santa Clara, California",Away,W 78-,Win
+"Sat., Feb. 18",Basketball,Women,2022-2023,2022,San Francisco,"War Memorial Gym, San Francisco, California",Away,L 59-72,Loss
+"Sat., Feb. 25",Basketball,Women,2022-2023,2022,No. 18 Gonzaga,"Marriott Center, Provo, Utah",Home,L 51-58,Loss
+"Mon., Feb. 27",Basketball,Women,2022-2023,2022,San Francisco,"Orleans Arena, Las Vegas,",Home,W 66-,Win
+"Mon., Mar. 6",Basketball,Women,2022-2023,2022,No. 16 Gonzaga,"Orleans Arena, Las Vegas,",Neutral,L 64-79,Loss
+"Fri., Mar. 17",Basketball,Women,2022-2023,2022,Rice,"Marriott Center, Provo, Utah",Home,L 67-71,Loss
+"Tue., Nov. 7",Basketball,Women,2023-2024,2023,Montana State,"Bozeman, Montana / Worthington Arena",Away,W 68-60,Win
+"Fri., Nov. 10",Basketball,Women,2023-2024,2023,Weber State,"Provo, Utah / Marriott Center",Home,W 77-49,Win
+"Tue., Nov. 14",Basketball,Women,2023-2024,2023,Utah Valley,"Provo, Utah / Marriott Center",Home,W 59-44,Win
+"Sat., Nov. 18",Basketball,Women,2023-2024,2023,Wake Forest,"Laie, Hawaii / Cannon Activities Center",Neutral,W 67-44,Win
+"Tue., Nov. 21",Basketball,Women,2023-2024,2023,Saint Louis,"Laie, Hawaii / Cannon Activities Center",Neutral,W 87-66,Win
+"Sat., Nov. 25",Basketball,Women,2023-2024,2023,LMU,"Provo, Utah / Marriott Center",Home,W 74-58,Win
+"Tue., Nov. 28",Basketball,Women,2023-2024,2023,Wyoming,"Laramie, Wyoming / Arena-Auditorium",Away,L 74-86,Loss
+"Sat., Dec. 2",Basketball,Women,2023-2024,2023,No. 12 Utah,"Salt Lake City, Utah / John M. Huntsman Center",Away,L 68-87,Loss
+"Tue., Dec. 5",Basketball,Women,2023-2024,2023,Utah State,"Provo, Utah / Marriott Center",Home,W 72-66,Win
+"Sat., Dec. 9",Basketball,Women,2023-2024,2023,Idaho State,"Provo, Utah / Marriott Center",Home,W 79-76,Win
+"Wed., Dec. 20",Basketball,Women,2023-2024,2023,Missouri State,"Springfield, MO / Great Southern Bank Arena",Away,L 55-56,Loss
+"Thu., Dec. 21",Basketball,Women,2023-2024,2023,Nevada,"Springfield, MO / Great Southern Bank Arena",Neutral,W 72-59,Win
+"Sat., Dec. 30",Basketball,Women,2023-2024,2023,No. 23 TCU,"Fort Worth, Texas / Schollmaier Arena",Away,L 67-81,Loss
+"Wed., Jan. 3",Basketball,Women,2023-2024,2023,Oklahoma,"Provo, Utah / Marriott Center",Home,L 63-75,Loss
+"Sat., Jan. 6",Basketball,Women,2023-2024,2023,Iowa State,"Provo, Utah / Marriott Center",Home,L 75-80,Loss
+"Wed., Jan. 10",Basketball,Women,2023-2024,2023,Houston,"Houston, Texas / Fertitta Center",Away,L 69-79,Loss
+"Sat., Jan. 13",Basketball,Women,2023-2024,2023,Cincinnati,"Provo, Utah / Marriott Center",Home,W 68-58,Win
+"Wed., Jan. 17",Basketball,Women,2023-2024,2023,Oklahoma State,"Stillwater, Oklahoma / Gallagher-Iba Arena",Away,L 82-50,Loss
+"Sat., Jan. 20",Basketball,Women,2023-2024,2023,Texas Tech,"Provo, Utah / Marriott Center",Home,W 60-48,Win
+"Sat., Jan. 27",Basketball,Women,2023-2024,2023,No. 4 Kansas State,"Manhattan, Kansas / Bramlage Coliseum",Away,L 65-67,Loss
+"Wed., Jan. 31",Basketball,Women,2023-2024,2023,Kansas,"Lawrence, Kansas / Allen Fieldhouse",Away,L 53-67,Loss
+"Sat., Feb. 3",Basketball,Women,2023-2024,2023,No. 23 West Virginia,"Provo, Utah / Marriott Center",Home,L 69-76,Loss
+"Wed., Feb. 7",Basketball,Women,2023-2024,2023,No. 18 Baylor,"Provo, Utah / Marriott Center",Home,W 78-66,Win
+"Sat., Feb. 10",Basketball,Women,2023-2024,2023,Cincinnati,"Cincinnati, Ohio / Fifth Third Arena",Away,W 69-57,Win
+"Tue., Feb. 13",Basketball,Women,2023-2024,2023,UCF,"Orlando, Florida / Addition Financial Arena",Away,W 64-60,Win
+"Sat., Feb. 17",Basketball,Women,2023-2024,2023,Kansas,"Provo, Utah / Marriott Center",Home,L 62-70,Loss
+"Wed., Feb. 21",Basketball,Women,2023-2024,2023,TCU,"Provo, Utah / Marriott Center",Home,L 58-68,Loss
+"Sat., Feb. 24",Basketball,Women,2023-2024,2023,Iowa State,"Ames, Iowa / Hilton Coliseum",Away,L 49-74,Loss
+"Wed., Feb. 28",Basketball,Women,2023-2024,2023,Houston,"Provo, Utah / Marriott Center",Home,W 64-54,Win
+"Sat., Mar. 2",Basketball,Women,2023-2024,2023,Texas,"Austin, Texas / Moody Arena",Away,L 46-71,Loss
+"Fri., Mar. 8",Basketball,Women,2023-2024,2023,Kansas,"Kansas City, Missouri / T-Mobile Center",Neutral,L 53-77,Loss
+"Thu., Mar. 21",Basketball,Women,2023-2024,2023,Santa Clara,"Santa Clara, California / Leavey Center",Away,L 59-60,Loss
+"Wed., Nov. 6",Basketball,Women,2024-2025,2024,Idaho,"Provo, Utah / Marriott Center",Home,W 67-62,Win
+"Sat., Nov. 9",Basketball,Women,2024-2025,2024,Wyoming,"Provo, Utah / Marriott Center",Home,W 76-63,Win
+"Wed., Nov. 13",Basketball,Women,2024-2025,2024,Colorado State,"Provo, Utah / Marriott Center",Home,W 69-55,Win
+"Sat., Nov. 16",Basketball,Women,2024-2025,2024,Idaho State,"Pocatello, Idaho / Reed Gym",Away,W 77-68,Win
+"Tue., Nov. 19",Basketball,Women,2024-2025,2024,McNeese,"Provo, Utah / Marriott Center",Home,W 85-64,Win
+"Sat., Nov. 23",Basketball,Women,2024-2025,2024,Northern Colorado,"Provo, Utah / Marriott Center",Home,L 60-67,Loss
+"Thu., Nov. 28",Basketball,Women,2024-2025,2024,Rice,"Cancún, Mexico / Hard Rock Hotel Riviera Maya",Neutral,W 63-51,Win
+"Fri., Nov. 29",Basketball,Women,2024-2025,2024,No. 22 Iowa,"Cancún, Mexico / Hard Rock Hotel Riviera Maya",Neutral,L 48-68,Loss
+"Thu., Dec. 5",Basketball,Women,2024-2025,2024,UTEP,"El Paso, Texas / Don Haskins Center",Away,W 81-68,Win
+"Tue., Dec. 10",Basketball,Women,2024-2025,2024,Utah Valley,"Provo, Utah / Marriott Center",Home,W 76-36,Win
+"Fri., Dec. 13",Basketball,Women,2024-2025,2024,Washington State,"Pullman, Washington / Beasley Coliseum",Away,W 72-57,Win
+"Sat., Dec. 21",Basketball,Women,2024-2025,2024,Arizona,"Provo, Utah / Marriott Center",Home,L 53-57,Loss
+"Wed., Jan. 1",Basketball,Women,2024-2025,2024,Cincinnati,"Cincinnati, Ohio / Fifth Third Arena",Away,L 72-63,Loss
+"Sat., Jan. 4",Basketball,Women,2024-2025,2024,No. 18 West Virginia,"Morgantown, West Virginia / WVU Coliseum",Away,L 53-66,Loss
+"Wed., Jan. 8",Basketball,Women,2024-2025,2024,Houston,"Provo, Utah / Marriott Center",Home,W 89-75,Win
+"Sat., Jan. 11",Basketball,Women,2024-2025,2024,No. 12 Kansas State,"Provo, Utah / Marriott Center",Home,L 65-92,Loss
+"Sat., Jan. 18",Basketball,Women,2024-2025,2024,Texas Tech,"Lubbock, Texas / United Supermarkets Arena",Away,L 65-70,Loss
+"Wed., Jan. 22",Basketball,Women,2024-2025,2024,Iowa State,"Ames, Iowa / Hilton Coliseum",Away,L 59-82,Loss
+"Sat., Jan. 25",Basketball,Women,2024-2025,2024,Utah,"Provo, Utah / Marriott Center",Home,L 76-81,Loss
+"Wed., Jan. 29",Basketball,Women,2024-2025,2024,Colorado,"Provo, Utah / Marriott Center",Home,L 66-67,Loss
+"Sat., Feb. 1",Basketball,Women,2024-2025,2024,Arizona State,"Tempe, Arizona / Desert Financial Arena",Away,W 77-67,Win
+"Wed., Feb. 5",Basketball,Women,2024-2025,2024,UCF,"Provo, Utah / Marriott Center",Home,W 73-67,Win
+"Sat., Feb. 8",Basketball,Women,2024-2025,2024,Baylor,"Waco, Texas / Foster Pavilion",Away,L 71-83,Loss
+"Tue., Feb. 11",Basketball,Women,2024-2025,2024,No. 11 TCU,"Fort Worth, Texas / Schollmaier Arena",Away,L 47-79,Loss
+"Sat., Feb. 15",Basketball,Women,2024-2025,2024,No. 20 Oklahoma State,"Provo, Utah / Marriott Center",Home,W 68-64,Win
+"Wed., Feb. 19",Basketball,Women,2024-2025,2024,Arizona State,"Provo, Utah / Marriott Center",Home,L 73-85,Loss
+"Tue., Feb. 25",Basketball,Women,2024-2025,2024,Utah,"Salt Lake City, Utah / Jon M. Huntsman Center",Away,L 73-76,Loss
+"Wed., Mar. 5",Basketball,Women,2024-2025,2024,13-Seed UCF,"Kansas City, Missouri / T-Mobile Center",Neutral,L 69-81,Loss
+"Wed., Aug. 10",Soccer,Women,2022,2022,BYU,"South Field, Provo, Utah",Home,,Scheduled
+"Sat., Aug. 13",Soccer,Women,2022,2022,North Carolina,"Dorrance Field, Chapel Hill, North Carolina",Away,L 0-2,Loss
+"Fri., Aug. 26",Soccer,Women,2022,2022,Ohio State,"Jesse Owens Stadium, Columbus, Ohio",Away,W 2-0,Win
+"Mon., Aug. 29",Soccer,Women,2022,2022,Colorado,"South Field, Provo, Utah",Home,T 2-2,Tie
+"Thu., Sep. 1",Soccer,Women,2022,2022,Alabama,"South Field, Provo, Utah",Home,L 2-3,Loss
+"Sat., Sep. 3",Soccer,Women,2022,2022,CSUN,"South Field, Provo, Utah",Home,W 5-0,Win
+"Thu., Sep. 8",Soccer,Women,2022,2022,Arkansas,"South Field, Provo, Utah",Home,T 3-3,Tie
+"Sat., Sep. 10",Soccer,Women,2022,2022,Utah State,,Away,T 1-1,Tie
+"Sat., Sep. 17",Soccer,Women,2022,2022,Utah,"South Field, Provo, Utah",Home,W 2-1,Win
+"Sat., Oct. 1",Soccer,Women,2022,2022,Saint Mary's,"Saint Mary's Stadium, Moraga, California",Away,T 0-0,Tie
+"Wed., Oct. 5",Soccer,Women,2022,2022,San Francisco,"South Field, Provo, Utah",Home,W 6-0,Win
+"Sat., Oct. 8",Soccer,Women,2022,2022,Pacific,"Knoles Field, Stockton, California",Away,T 1-1,Tie
+"Sat., Oct. 15",Soccer,Women,2022,2022,Portland,"South Field, Provo, Utah",Home,W 4-1,Win
+"Wed., Oct. 19",Soccer,Women,2022,2022,Pepperdine,"Tari Frahm Rokus Field, Malibu, California",Away,W 4-3,Win
+"Sat., Oct. 22",Soccer,Women,2022,2022,Gonzaga,"South Field, Provo, Utah",Home,W 2-1,Win
+"Sat., Oct. 29",Soccer,Women,2022,2022,Santa Clara,"South Field, Provo, Utah",Home,T 0-0,Tie
+"Wed., Nov. 2",Soccer,Women,2022,2022,San Diego,"Torero Stadium, San Diego, California",Away,W 6-0,Win
+"Sat., Nov. 5",Soccer,Women,2022,2022,Loyola Marymount,"Sullivan Field, Los Angeles, California",Away,W 2-1,Win
+"Fri., Nov. 11",Soccer,Women,2022,2022,Stanford,"Dorrance Field, Chapel Hill, North Carolina",Home,T 1-1,Tie
+"Sat., Nov. 19",Soccer,Women,2022,2022,North Carolina,"Dorrance Field, Chapel Hill, North Carolina",Away,L 2-3,Loss
+"Sat., Aug. 12",Soccer,Women,2023,2023,Idaho State,"South Field, Provo, Utah",Home,W 7-0,Win
+"Thu., Aug. 17",Soccer,Women,2023,2023,Saint Louis,"South Field, Provo, Utah",Home,W 3-2,Win
+"Sat., Aug. 19",Soccer,Women,2023,2023,Cal State,"South Field, Provo, Utah",Home,W 4-1,Win
+"Thu., Aug. 24",Soccer,Women,2023,2023,Long Beach State,"South Field, Provo, Utah",Home,W 2-0,Win
+"Sat., Aug. 26",Soccer,Women,2023,2023,Boise State,"Boas Soccer Complex, , Idaho",Away,W 4-1,Win
+"Thu., Aug. 31",Soccer,Women,2023,2023,UCLA,"South Field, Provo, Utah",Home,W 3-1,Win
+"Sat., Sep. 2",Soccer,Women,2023,2023,UVU,"Clyde Field, Orem, Utah",Away,W 6-1,Win
+"Sat., Sep. 9",Soccer,Women,2023,2023,Utah,"Ute Field, Salt Lake City, Utah",Away,W 6-1,Win
+"Thu., Sep. 14",Soccer,Women,2023,2023,TCU,"South Field, Provo, Utah",Home,T 3-3,Tie
+"Sat., Sep. 16",Soccer,Women,2023,2023,Utah State,"Chuck and Gloria Bell Soccer Field, Logan, Utah",Away,L 0-1,Loss
+"Thu., Sep. 21",Soccer,Women,2023,2023,Texas,,Away,W 3-2,Win
+"Thu., Sep. 28",Soccer,Women,2023,2023,Cincinnati,"South Field, Provo, Utah",Home,T 1-1,Tie
+"Mon., Oct. 2",Soccer,Women,2023,2023,Iowa State,"Cyclone Sports Complex, Ames, Iowa",Away,W 7-0,Win
+"Thu., Oct. 5",Soccer,Women,2023,2023,Texas Tech,"South Field, Provo, Utah",Home,T 2-2,Tie
+"Mon., Oct. 9",Soccer,Women,2023,2023,Kansas State,"South Field, Provo, Utah",Home,W 2-0,Win
+"Thu., Oct. 12",Soccer,Women,2023,2023,Oklahoma State,"Neal Patterson Stadium, , Oklahoma",Away,W 3-0,Win
+"Mon., Oct. 16",Soccer,Women,2023,2023,Oklahoma,"John Crain Field, Norman, Oklahoma",Away,W 2-0,Win
+"Mon., Oct. 23",Soccer,Women,2023,2023,UCF,"South Field, Provo, Utah",Home,W 3-2,Win
+"Mon., Oct. 30",Soccer,Women,2023,2023,Texas,,Neutral,L 1-3,Loss
+"Fri., Nov. 10",Soccer,Women,2023,2023,Utah State,"Provo, Utah / South Field",Home,W 2-0,Win
+"Thu., Nov. 16",Soccer,Women,2023,2023,USC,"Provo, Utah / South Field",Home,W 1-0,Win
+"Sat., Nov. 18",Soccer,Women,2023,2023,Michigan State,"Provo, Utah / South Field",Home,W 3-1,Win
+"Fri., Nov. 24",Soccer,Women,2023,2023,North Carolina,"Provo, Utah / South Field",Home,W 4-3,Win
+"Fri., Dec. 1",Soccer,Women,2023,2023,Stanford,"Cary, North Carolina / WakeMed Soccer Park",Neutral,L 0-2,Loss
+"Wed., Aug. 7",Soccer,Women,2024,2024,Utah Valley,"Orem, Utah / Clyde Field",Away,L 0-2,Loss
+"Fri., Aug. 9",Soccer,Women,2024,2024,Wyoming,"Provo, Utah / South Field",Home,L 0-1,Loss
+"Thu., Aug. 15",Soccer,Women,2024,2024,Wisconsin,"Provo, Utah / South Field",Home,W 1-0,Win
+"Thu., Aug. 22",Soccer,Women,2024,2024,Saint Louis University,"St. Louis, Missouri / Hermann Stadium",Away,T 1-1,Tie
+"Sat., Aug. 24",Soccer,Women,2024,2024,Long Beach State,"Long Beach, California / George Allen Field",Away,T 1-1,Tie
+"Wed., Aug. 28",Soccer,Women,2024,2024,UCLA,"Los Angeles, California / Wallis Annenberg Stadium",Away,L 0-1,Loss
+"Sat., Aug. 31",Soccer,Women,2024,2024,Utah State,"Provo, Utah / South Field",Home,L 1-2,Loss
+"Wed., Sep. 4",Soccer,Women,2024,2024,Boise State,"Provo, Utah / South Field",Home,W 2-0,Win
+"Sat., Sep. 7",Soccer,Women,2024,2024,Arkansas,"Fayetteville, Arkansas / Razorback Field",Away,L 2-4,Loss
+"Thu., Sep. 12",Soccer,Women,2024,2024,Arizona State,"Provo, Utah / South Field",Home,W 1-0,Win
+"Thu., Sep. 19",Soccer,Women,2024,2024,TCU,"Fort Worth, Texas / Garvey-Rosenthal Soccer Stadium",Away,L 1-4,Loss
+"Mon., Sep. 23",Soccer,Women,2024,2024,Utah,"Provo, Utah / South Field",Home,W 2-1,Win
+"Thu., Sep. 26",Soccer,Women,2024,2024,Oklahoma State,"Provo, Utah / South Field",Home,T 2-2,Tie
+"Mon., Sep. 30",Soccer,Women,2024,2024,Iowa State,"Provo, Utah / South Field",Home,W 3-1,Win
+"Fri., Oct. 4",Soccer,Women,2024,2024,Arizona,"Tuscon, Arizona / Murphey Field at Mulcahy Soccer Stadium",Away,L 1-2,Loss
+"Thu., Oct. 10",Soccer,Women,2024,2024,Kansas,"Lawrence, Kansas / Rock Chalk Park",Away,T 2-2,Tie
+"Mon., Oct. 14",Soccer,Women,2024,2024,Kansas State,"Manhattan, Kansas / Buser Family Park",Away,W 1-0,Win
+"Thu., Oct. 17",Soccer,Women,2024,2024,Baylor,"Provo, Utah / South Field",Home,T 3-3,Tie
+"Mon., Oct. 21",Soccer,Women,2024,2024,Houston,"Provo, Utah / South Field",Home,W 3-0,Win
+"Fri., Oct. 25",Soccer,Women,2024,2024,Texas Tech,"Lubbock, Texas / John Walker Soccer Complex",Away,W 2-1,Win
+"Sat., Nov. 2",Soccer,Women,2024,2024,Oklahoma State,"Kansas City, Missouri / CPKC Stadium",Neutral,W 5-0,Win
+"Wed., Nov. 6",Soccer,Women,2024,2024,TCU,"Kansas City, Missouri / CPKC Stadium",Neutral,L 1-2,Loss
+"Fri., Nov. 15",Soccer,Women,2024,2024,Santa Clara,"Provo, Utah / South Field",Home,L 0-1,Loss
+"Wed., Aug. 6",Soccer,Women,2025,2025,Southern Utah,"Provo, Utah / South Field",Home,W 4-1,Win
+"Sat., Aug. 9",Soccer,Women,2025,2025,Utah Tech,"Provo, Utah / South Field",Home,T 1-1,Tie
+"Thu., Aug. 14",Soccer,Women,2025,2025,Cal Poly,,Away,T 2-2,Tie
+"Sat., Aug. 23",Soccer,Women,2025,2025,UCLA,"Provo, Utah / South Field",Home,W 1-0,Win
+"Fri., Aug. 29",Soccer,Women,2025,2025,Auburn,"Provo, Utah / South Field",Home,W 2-0,Win
+"Tue., Sep. 2",Soccer,Women,2025,2025,Arkansas,"Provo, Utah / South Field",Home,L 0-1,Loss
+"Sat., Sep. 6",Soccer,Women,2025,2025,Utah State,"Provo, Utah / South Field",Home,W 2-0,Win
+"Fri., Sep. 12",Soccer,Women,2025,2025,Utah Valley,"Provo, Utah / South Field",Home,W 2-0,Win
+"Thu., Sep. 18",Soccer,Women,2025,2025,Arizona State,"Tempe, Arizona / Sun Devil Soccer Stadium",Away,L 1-2,Loss
+"Wed., Sep. 24",Soccer,Women,2025,2025,West Virginia,"Provo, Utah / South Field",Home,L 2-3,Loss
+"Sat., Sep. 27",Soccer,Women,2025,2025,Cincinnati,"Provo, Utah / South Field",Home,W 3-0,Win
+"Thu., Oct. 2",Soccer,Women,2025,2025,Houston,"Houston, Texas / Carl Lewis International Complex",Away,T 1-1,Tie
+"Mon., Oct. 6",Soccer,Women,2025,2025,Oklahoma,"Stillwater, Oklahoma / Neal Patterson Stadium",Away,W 4-1,Win
+"Fri., Oct. 10",Soccer,Women,2025,2025,Baylor,"Waco, Texas / Betty Lou Mays Soccer Field",Away,L 2-4,Loss
+"Thu., Oct. 16",Soccer,Women,2025,2025,Arizona,"Provo, Utah / South Field",Home,W 3-2,Win
+"Mon., Oct. 20",Soccer,Women,2025,2025,Colorado,"Provo, Utah / South Field",Home,T 2-2,Tie
+"Thu., Oct. 23",Soccer,Women,2025,2025,Kansas,"Provo, Utah / South Field",Home,L 1-3,Loss
+"Mon., Oct. 27",Soccer,Women,2025,2025,UCF,"Orlando, Florida / UCF Soccer and Track Complex",Away,L 1-2,Loss
+"Thu., Oct. 30",Soccer,Women,2025,2025,TCU,"Fort Worth, Texas / Garvey-Rosenthal Soccer Stadium",Away,T 2-2,Tie
+"Wed., Nov. 5",Soccer,Women,2025,2025,Baylor,"Fort Worth, Texas / Garvey-Rosenthal Soccer Stadium",Neutral,W 4-0,Win
+"Sat., Nov. 8",Soccer,Women,2025,2025,UCLA,"Palo Alto, California / Maloney Field at Laird Q. Cagan Stadium",Home,T 1-1,Tie
+"Mon., Nov. 24",Soccer,Women,2025,2025,Stanford,"Palo Alto, California / Maloney Field at Laird Q. Cagan Stadium",Away,L 0-6,Loss
+"Wed., Nov. 2",Basketball,Men,2022–2023,2022,Ottawa,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Mon., Nov. 7",Basketball,Men,2022–2023,2022,Idaho State,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Fri., Nov. 11",Basketball,Men,2022–2023,2022,San Diego State,"Viejas Arena, San Diego, California",Away,Loss ,Loss 
+"Wed., Nov. 16",Basketball,Men,2022–2023,2022,Missouri State,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Sat., Nov. 19",Basketball,Men,2022–2023,2022,Nicholls,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Wed., Nov. 23",Basketball,Men,2022–2023,2022,USC,"Imperial Arena, Paradise Island, Bahamas",Neutral,Loss ,Loss 
+"Thu., Nov. 24",Basketball,Men,2022–2023,2022,Butler,"Imperial Arena, Paradise Island, Bahamas",Neutral,Loss ,Loss 
+"Fri., Nov. 25",Basketball,Men,2022–2023,2022,Dayton,"Imperial Arena, Paradise Island, Bahamas",Neutral,Win ,Win 
+"Tue., Nov. 29",Basketball,Men,2022–2023,2022,Westminster,"Vivint Arena, Salt Lake City, Utah",Neutral,Win ,Win 
+"Sat., Dec. 3",Basketball,Men,2022–2023,2022,South Dakota,"Vivint Arena, Salt Lake City, Utah",Neutral,Loss ,Loss 
+"Wed., Dec. 7",Basketball,Men,2022–2023,2022,Utah Valley,"Marriott Center, Provo, Utah",Home,Loss ,Loss 
+"Sat., Dec. 10",Basketball,Men,2022–2023,2022,No. 21 Creighton,"Michelob ULTRA Arena, Las Vegas, Nevada",Neutral,Win ,Win 
+"Thu., Dec. 15",Basketball,Men,2022–2023,2022,Western Oregon,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Sat., Dec. 17",Basketball,Men,2022–2023,2022,Utah,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Tue., Dec. 20",Basketball,Men,2022–2023,2022,Lindenwood,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Thu., Dec. 22",Basketball,Men,2022–2023,2022,Weber State,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Thu., Dec. 29",Basketball,Men,2022–2023,2022,Pacific,"Alex G. Spanos Center, Stockton, California",Away,Win ,Win 
+"Sat., Dec. 31",Basketball,Men,2022–2023,2022,Portland,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Thu., Jan. 5",Basketball,Men,2022–2023,2022,Loyola Marymount,"Gersten Pavilion, Los Angeles, California",Away,Loss ,Loss 
+"Sat., Jan. 7",Basketball,Men,2022–2023,2022,San Diego,"Jenny Craig Pavilion, San Diego, California",Away,Win ,Win 
+"Thu., Jan. 12",Basketball,Men,2022–2023,2022,No. 8 Gonzaga,"Marriott Center, Provo, Utah",Home,Loss ,Loss 
+"Sat., Jan. 14",Basketball,Men,2022–2023,2022,Pepperdine,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Thu., Jan. 19",Basketball,Men,2022–2023,2022,Santa Clara,"Leavey Center, Santa Clara, California",Away,Loss ,Loss 
+"Sat., Jan. 21",Basketball,Men,2022–2023,2022,San Francisco,"War Memorial Gym, San Francisco, California",Away,Loss ,Loss 
+"Sat., Jan. 28",Basketball,Men,2022–2023,2022,Saint Mary's,"Marriott Center, Provo, Utah",Home,Loss ,Loss 
+"Thu., Feb. 2",Basketball,Men,2022–2023,2022,Loyola Marymount,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Sat., Feb. 4",Basketball,Men,2022–2023,2022,Pacific,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Thu., Feb. 9",Basketball,Men,2022–2023,2022,Pepperdine,"Firestone Fieldhouse, Malibu, California",Away,Loss ,Loss 
+"Sat., Feb. 11",Basketball,Men,2022–2023,2022,No. 16 Gonzaga,"McCarthey Athletic Center, Spokane, Washington",Away,Loss ,Loss 
+"Thu., Feb. 16",Basketball,Men,2022–2023,2022,Santa Clara,"Marriott Center, Provo, Utah",Home,Loss ,Loss 
+"Sat., Feb. 18",Basketball,Men,2022–2023,2022,No. 17 Saint Mary's,"University Credit Union Pavilion, Moraga, California",Away,Loss ,Loss 
+"Sat., Feb. 25",Basketball,Men,2022–2023,2022,San Francisco,"Marriott Center, Provo, Utah",Home,Win ,Win 
+"Fri., Mar. 3",Basketball,Men,2022–2023,2022,Portland,"Orleans Arena, Las Vegas, Nevada",Away,Win ,Win 
+"Sat., Mar. 4",Basketball,Men,2022–2023,2022,Loyola Marymount,"Orleans Arena, Las Vegas, Nevada",Away,Win ,Win 
+"Mon., Mar. 6",Basketball,Men,2022–2023,2022,No. 16 Saint Mary's,"Orleans Arena, Las Vegas, Nevada",Away,Loss ,Loss 
+"Wed., Nov. 1",Basketball,Men,2023–2024,2023,Life Pacific,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Mon., Nov. 6",Basketball,Men,2023–2024,2023,Houston Christian,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Fri., Nov. 10",Basketball,Men,2023–2024,2023,No. 17 San Diego State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Wed., Nov. 15",Basketball,Men,2023–2024,2023,Southeastern Louisiana,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Nov. 18",Basketball,Men,2023–2024,2023,Morgan State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Thu., Nov. 23",Basketball,Men,2023–2024,2023,Arizona State,"Las Vegas, Nevada / Michelob ULTRA Arena",Neutral,Win ,Win 
+"Fri., Nov. 24",Basketball,Men,2023–2024,2023,NC State,"Las Vegas, Nevada / Michelob ULTRA Arena",Neutral,Win ,Win 
+"Fri., Dec. 1",Basketball,Men,2023–2024,2023,Fresno State,"Salt Lake City, Utah / Delta Center",Neutral,Win ,Win 
+"Tue., Dec. 5",Basketball,Men,2023–2024,2023,Evansville,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Dec. 9",Basketball,Men,2023–2024,2023,Utah,"Salt Lake City, Utah / Huntsman Center",Away,Loss ,Loss 
+"Wed., Dec. 13",Basketball,Men,2023–2024,2023,Denver,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Dec. 16",Basketball,Men,2023–2024,2023,Georgia State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Fri., Dec. 22",Basketball,Men,2023–2024,2023,Bellarmine,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Dec. 30",Basketball,Men,2023–2024,2023,Wyoming,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Jan. 6",Basketball,Men,2023–2024,2023,Cincinnati,"Provo, Utah / Marriott Center",Home,Loss ,Loss 
+"Tue., Jan. 9",Basketball,Men,2023–2024,2023,No. 14 Baylor,"Waco, Texas / Foster Pavilion",Away,Loss ,Loss 
+"Sat., Jan. 13",Basketball,Men,2023–2024,2023,UCF,"Orlando, Florida / Addition Financial Arena",Away,Win ,Win 
+"Tue., Jan. 16",Basketball,Men,2023–2024,2023,No. 24 lowa State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Jan. 20",Basketball,Men,2023–2024,2023,No. 25 Texas Tech,"Lubbock, Texas / United Supermarkets Arena",Away,Loss ,Loss 
+"Tue., Jan. 23",Basketball,Men,2023–2024,2023,No. 4 Houston,"Provo, Utah / Marriott Center",Home,Loss ,Loss 
+"Sat., Jan. 27",Basketball,Men,2023–2024,2023,Texas,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Feb. 3",Basketball,Men,2023–2024,2023,West Virginia,"Morgantown, West Virginia / WVU Coliseum",Away,Win ,Win 
+"Tue., Feb. 6",Basketball,Men,2023–2024,2023,Oklahoma,"Norman, Oklahoma / Lloyd Noble Center",Away,Loss ,Loss 
+"Sat., Feb. 10",Basketball,Men,2023–2024,2023,Kansas State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Tue., Feb. 13",Basketball,Men,2023–2024,2023,UCF,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Feb. 17",Basketball,Men,2023–2024,2023,Oklahoma State,"Stillwater, Oklahoma/Gallagher-Iba Arena",Away,Loss ,Loss 
+"Tue., Feb. 20",Basketball,Men,2023–2024,2023,No. 11 Baylor,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Feb. 24",Basketball,Men,2023–2024,2023,Kansas State,"Manhattan, Kansas / Bramlage Coliseum",Away,Loss ,Loss 
+"Tue., Feb. 27",Basketball,Men,2023–2024,2023,No. 7 Kansas,"Lawrence, Kansas / Allen Fieldhouse",Away,Win ,Win 
+"Sat., Mar. 2",Basketball,Men,2023–2024,2023,TCU,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Wed., Mar. 6",Basketball,Men,2023–2024,2023,No. 6 lowa State,"Ames, lowa / James H. Hilton Coliseum",Away,Loss ,Loss 
+"Sat., Mar. 9",Basketball,Men,2023–2024,2023,Oklahoma State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Wed., Mar. 13",Basketball,Men,2023–2024,2023,UCF,"Kansas City, Missouri / T-Mobile Center",Away,Win ,Win 
+"Thu., Mar. 14",Basketball,Men,2023–2024,2023,No. 25 Texas Tech,"Kansas City, Missouri / T-Mobile Center",Away,Loss ,Loss 
+"Thu., Mar. 21",Basketball,Men,2023–2024,2023,Duquesne,"Omaha, Nebraska / CHI Health Center",Away,Loss ,Loss 
+"Wed., Oct. 30",Basketball,Men,2024–2025,2024,Colorado Christian,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Tue., Nov. 5",Basketball,Men,2024–2025,2024,Central Arkansas,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Fri., Nov. 8",Basketball,Men,2024–2025,2024,UC Riverside,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Wed., Nov. 13",Basketball,Men,2024–2025,2024,Queens,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Nov. 16",Basketball,Men,2024–2025,2024,Idaho,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Nov. 23",Basketball,Men,2024–2025,2024,Mississippi Valley,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Thu., Nov. 28",Basketball,Men,2024–2025,2024,No. 23 Ole Miss,"San Diego, California/Lion Tree Arena",Away,Loss ,Loss 
+"Fri., Nov. 29",Basketball,Men,2024–2025,2024,NC State,"San Diego, California / Lion Tree Arena",Away,Win ,Win 
+"Tue., Dec. 3",Basketball,Men,2024–2025,2024,Providence,"Providence, Rhode Island / Amica Mutual Pavilion",Away,Loss ,Loss 
+"Wed., Dec. 11",Basketball,Men,2024–2025,2024,Fresno State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Dec. 14",Basketball,Men,2024–2025,2024,Wyoming,"Salt Lake City, Utah / Delta Center",Away,Win ,Win 
+"Fri., Dec. 20",Basketball,Men,2024–2025,2024,Florida A&M,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Tue., Dec. 31",Basketball,Men,2024–2025,2024,Arizona State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Jan. 4",Basketball,Men,2024–2025,2024,No. 14 Houston,"Houston, Texas / Fertitta Center",Away,Loss ,Loss 
+"Tue., Jan. 7",Basketball,Men,2024–2025,2024,Texas Tech,"Provo, Utah / Marriott Center",Home,Loss ,Loss 
+"Sat., Jan. 11",Basketball,Men,2024–2025,2024,TCU,"Fort Worth, Texas / Schollmaier Arena",Away,Loss ,Loss 
+"Tue., Jan. 14",Basketball,Men,2024–2025,2024,Oklahoma State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Jan. 18",Basketball,Men,2024–2025,2024,Utah,"Salt Lake City, Utah / Huntsman Center",Away,Loss ,Loss 
+"Tue., Jan. 21",Basketball,Men,2024–2025,2024,Colorado,"Boulder, Colorado / CU Events Center",Away,Win ,Win 
+"Sat., Jan. 25",Basketball,Men,2024–2025,2024,Cincinnati,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Tue., Jan. 28",Basketball,Men,2024–2025,2024,Baylor,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Feb. 1",Basketball,Men,2024–2025,2024,UCF,"Orlando, Florida / Addition Financial Arena",Away,Win ,Win 
+"Tue., Feb. 4",Basketball,Men,2024–2025,2024,No. 20 Arizona,"Provo, Utah / Marriott Center",Home,Loss ,Loss 
+"Sat., Feb. 8",Basketball,Men,2024–2025,2024,Cincinnati,"Cincinnati, Ohio / Fifth Third Arena",Away,Loss ,Loss 
+"Tue., Feb. 11",Basketball,Men,2024–2025,2024,West Virginia,"Morgantown, West Virginia/WVU Coliseum",Away,Win ,Win 
+"Sat., Feb. 15",Basketball,Men,2024–2025,2024,Kansas State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Tue., Feb. 18",Basketball,Men,2024–2025,2024,No. 23 Kansas,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Feb. 22",Basketball,Men,2024–2025,2024,No. 19 Arizona,"Tucson, Arizona / McKale Center",Away,Win ,Win 
+"Wed., Feb. 26",Basketball,Men,2024–2025,2024,Arizona State,"Tempe, Arizona / Desert Financial Arena",Away,Win ,Win 
+"Sat., Mar. 1",Basketball,Men,2024–2025,2024,West Virginia,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Tue., Mar. 4",Basketball,Men,2024–2025,2024,No. 10 lowa State,"Ames, lowa/ Hilton Coliseum",Away,Win ,Win 
+"Sat., Mar. 8",Basketball,Men,2024–2025,2024,Utah,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Thu., Mar. 13",Basketball,Men,2024–2025,2024,No. 12 lowa State,"Kansas City, Missouri / T-Mobile Center",Away,Win ,Win 
+"Fri., Mar. 14",Basketball,Men,2024–2025,2024,No. 1 Kansas,"Kansas City, Missouri / T-Mobile Center",Away,Loss ,Loss 
+"Thu., Mar. 20",Basketball,Men,2024–2025,2024,Rutgers,"Boise, Idaho / ExtraMile Arena",Away,Win ,Win 
+"Sat., Mar. 22",Basketball,Men,2024–2025,2024,No. 1 Gonzaga,"Boise, Idaho / ExtraMile Arena",Away,Loss ,Loss 
+"Sat., Oct. 18",Basketball,Men,2025–2026,2025,Nebraska,"Lincoln, Nebraska / Pinnacle Bank Arena",Away,Loss ,Loss 
+"Fri., Oct. 24",Basketball,Men,2025–2026,2025,No. 25 North Carolina,"Salt Lake City, Utah / Delta Center",Away,Win ,Win 
+"Mon., Nov. 3",Basketball,Men,2025–2026,2025,Villanova,"Las Vegas, Nevada / T-Mobile Arena",Away,Win ,Win 
+"Sat., Nov. 8",Basketball,Men,2025–2026,2025,Holy Cross,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Tue., Nov. 11",Basketball,Men,2025–2026,2025,Delaware,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Nov. 15",Basketball,Men,2025–2026,2025,No. 3 UConn,"Boston, Massachusetts/TD Garden",Away,Loss ,Loss 
+"Fri., Nov. 21",Basketball,Men,2025–2026,2025,No. 23 Wisconsin,"Salt Lake City, Utah / Delta Center",Away,Win ,Win 
+"Thu., Nov. 27",Basketball,Men,2025–2026,2025,Miami,"Kissimmee, Florida / State Farm Field House",Away,Win ,Win 
+"Fri., Nov. 28",Basketball,Men,2025–2026,2025,Dayton,"Kissimmee, Florida / State Farm Field House",Away,Win ,Win 
+"Wed., Dec. 3",Basketball,Men,2025–2026,2025,Cal Baptist,"Salt Lake City, Utah / Delta Center",Neutral,Win ,Win 
+"Tue., Dec. 9",Basketball,Men,2025–2026,2025,Clemson,"New York City, New York / MSG",Away,Win ,Win 
+"Sat., Dec. 13",Basketball,Men,2025–2026,2025,UC Riverside,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Tue., Dec. 16",Basketball,Men,2025–2026,2025,Pacific,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Fri., Dec. 19",Basketball,Men,2025–2026,2025,Abilene Christian,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Mon., Dec. 22",Basketball,Men,2025–2026,2025,Eastern Washington,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Jan. 3",Basketball,Men,2025–2026,2025,Kansas State,"Manhattan, Kansas / Bramlage Coliseum",Away,Win ,Win 
+"Wed., Jan. 7",Basketball,Men,2025–2026,2025,Arizona State,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Jan. 10",Basketball,Men,2025–2026,2025,Utah,"Salt Lake City, Utah / Huntsman Center",Away,Win ,Win 
+"Wed., Jan. 14",Basketball,Men,2025–2026,2025,TCU,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Sat., Jan. 17",Basketball,Men,2025–2026,2025,No. 15 Texas Tech,"Lubbock, Texas / United Supermarkets Arena",Away,Loss ,Loss 
+"Sat., Jan. 24",Basketball,Men,2025–2026,2025,Utah,"Provo, Utah / Marriott Center",Home,Win ,Win 
+"Mon., Jan. 26",Basketball,Men,2025–2026,2025,No. 1 Arizona,"Provo, Utah / Marriott Center",Home,Loss ,Loss 
+"Sat., Jan. 31",Basketball,Men,2025–2026,2025,No. 14 Kansas,"Lawrence, Kansas / Allen Fieldhouse",Away,Loss ,Loss 
+"Wed., Feb. 4",Basketball,Men,2025–2026,2025,Oklahoma State,"Stillwater, Oklahoma/Gallagher-Iba Arena",Away,Loss ,Loss 
+"Sat., Feb. 7",Basketball,Men,2025–2026,2025,No. 8 Houston,"Provo, Utah / Marriott Center",Home,Loss ,Loss 
+"Tue., Feb. 10",Basketball,Men,2025–2026,2025,Baylor,"Waco, Texas / Foster Pavilion",Away,Win ,Win 
